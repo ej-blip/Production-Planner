@@ -1,342 +1,444 @@
 ---
 name: Production Planner
-description: Daily production plan, dispatch and kanban, drawn as engineering sheets on blueprint grid paper.
+description: A daily production planner, floor board and bench screens for a factory floor, drawn as a calm planning timeline.
 colors:
-  paper: "#e8eff6"
-  grid-minor: "rgba(23, 63, 110, 0.055)"
-  grid-major: "rgba(23, 63, 110, 0.12)"
-  sheet: "#f9fbfd"
-  inset: "#eef3f9"
+  paper: "#f8fafc"
+  sheet: "#ffffff"
+  inset: "#f1f5f9"
   raised: "#ffffff"
-  btn: "#e3eaf3"
-  btn-hover: "#d4dfeb"
-  rule: "#c5d2e1"
-  rule-strong: "#8ea4bf"
-  ink: "#0f2747"
-  ink-2: "#2c4a6e"
-  muted: "#4f6785"
-  print: "#173f6e"
-  print-2: "#1f4f88"
-  print-deep: "#0f2f55"
-  print-ink: "#f4f8fc"
-  print-muted: "#bdd0e6"
-  print-rule: "rgba(255, 255, 255, 0.22)"
-  accent: "#1d5fae"
-  accent-soft: "#dde9f7"
+  btn: "#eef2f6"
+  btn-hover: "#e2e8f0"
+  rule: "#e2e8f0"
+  rule-strong: "#cbd5e1"
+  ink: "#0f172a"
+  ink-2: "#334155"
+  muted: "#475569"
+  faint: "#64748b"
+  print: "#0f172a"
+  print-2: "#1e293b"
+  print-deep: "#020617"
+  print-ink: "#ffffff"
+  print-muted: "#cbd5e1"
+  print-rule: "rgba(255, 255, 255, 0.2)"
+  accent: "#4f46e5"
+  accent-2: "#4338ca"
+  accent-ink: "#3730a3"
+  accent-soft: "#eef2ff"
+  accent-line: "#c7d2fe"
   on-accent: "#ffffff"
-  ok: "#1b7643"
-  ok-soft: "#dcefe2"
-  amber: "#93570a"
-  amber-soft: "#f6e7c9"
-  red: "#b9381a"
-  red-soft: "#f8e0d8"
-  violet: "#5f48a6"
-  violet-soft: "#e7e2f5"
-  note: "#fbf2cf"
-  note-rule: "#d4ad45"
-  note-ink: "#4a3405"
-  k-cage: "#4f6785"
-  k-assembly: "#a86400"
-  k-testing: "#1d5fae"
-  k-hardware: "#5f48a6"
-  k-packing: "#1b7643"
-  verizon: "#b8262c"
-  global: "#1d5fae"
+  ok: "#15803d"
+  ok-soft: "#dcfce7"
+  amber: "#92400e"
+  amber-soft: "#fef3c7"
+  red: "#b91c1c"
+  red-soft: "#fee2e2"
+  violet: "#6d28d9"
+  violet-soft: "#ede9fe"
+  note: "#fef9c3"
+  note-rule: "#eab308"
+  note-ink: "#713f12"
+  k-cage: "#64748b"
+  k-sub: "#7c3aed"
+  k-assembly: "#dc2626"
+  k-testing: "#2563eb"
+  k-hardware: "#15803d"
+  k-packing: "#be185d"
+  k-final: "#b45309"
+  k-cage-soft: "#f1f5f9"
+  k-sub-soft: "#ede9fe"
+  k-assembly-soft: "#fee2e2"
+  k-testing-soft: "#dbeafe"
+  k-hardware-soft: "#dcfce7"
+  k-packing-soft: "#fce7f3"
+  k-final-soft: "#fef3c7"
+  verizon: "#b91c1c"
+  global: "#1d4ed8"
+  scrim: "rgba(15, 23, 42, 0.4)"
 typography:
-  display:
-    fontFamily: "Barlow Condensed, Barlow, Arial Narrow, sans-serif"
-    fontSize: "26px"
-    fontWeight: 600
+  figure-hero:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "56px"
+    fontWeight: 700
+    lineHeight: 1
+  bench-job:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "54px"
+    fontWeight: 800
+    lineHeight: 1.05
+  figure-capacity:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "50px"
+    fontWeight: 700
+    lineHeight: 1
+  bench-request:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "44px"
+    fontWeight: 700
+    lineHeight: 1.08
+  bench-stat:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "40px"
+    fontWeight: 700
+    lineHeight: 1
+  figure-lg:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "32px"
+    fontWeight: 700
     lineHeight: 1.15
-    letterSpacing: "0.05em"
+  figure:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "30px"
+    fontWeight: 700
+    lineHeight: 1.1
+  bench-title:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "28px"
+    fontWeight: 700
+  figure-sm:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "24px"
+    fontWeight: 700
+    lineHeight: 1.1
   headline:
-    fontFamily: "Barlow Condensed, Barlow, Arial Narrow, sans-serif"
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
     fontSize: "22px"
-    fontWeight: 600
-    lineHeight: 1.15
-    letterSpacing: "0.02em"
-  title:
-    fontFamily: "Barlow Condensed, Barlow, Arial Narrow, sans-serif"
+    fontWeight: 800
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
+  title-lg:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "20px"
+    fontWeight: 700
+    lineHeight: 1.2
+  title-emphasis:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
     fontSize: "19px"
-    fontWeight: 600
-    lineHeight: 1.15
-    letterSpacing: "0.06em"
-  body:
-    fontFamily: "Barlow, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontWeight: 800
+  title:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "18px"
+    fontWeight: 800
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
+  card-title:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "17px"
+    fontWeight: 800
+    lineHeight: 1.2
+  body-lg:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.4
-    fontFeature: "tnum"
-  button:
-    fontFamily: "Barlow, Segoe UI, system-ui, -apple-system, sans-serif"
+  body:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
     fontSize: "15px"
-    fontWeight: 600
-    lineHeight: 1.2
-  label:
-    fontFamily: "Barlow Condensed, Barlow, Arial Narrow, sans-serif"
+    fontWeight: 400
+    lineHeight: 1.45
+    fontFeature: "tnum"
+  control:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
     fontSize: "14px"
-    fontWeight: 600
+    fontWeight: 700
     lineHeight: 1.2
-    letterSpacing: "0.07em"
-  label-small:
-    fontFamily: "Barlow Condensed, Barlow, Arial Narrow, sans-serif"
+  caption:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
     fontSize: "13px"
     fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: "0.1em"
+  label:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "12px"
+    fontWeight: 600
+  micro:
+    fontFamily: "Plus Jakarta Sans, Segoe UI, system-ui, -apple-system, sans-serif"
+    fontSize: "11px"
+    fontWeight: 700
 rounded:
-  photo: "2px"
-  control: "8px"
-  sheet: "14px"
+  mark: "2px"
+  inner: "9px"
+  radius: "10px"
+  tray: "12px"
+  radius-lg: "16px"
+  plan-head: "24px"
+  pill: "999px"
+  round: "50%"
 spacing:
-  xs: "6px"
+  xs: "4px"
   sm: "8px"
   md: "12px"
   lg: "16px"
-  xl: "20px"
+  xl: "22px"
 components:
   button-primary:
-    backgroundColor: "{colors.print}"
-    textColor: "{colors.print-ink}"
-    typography: "{typography.button}"
-    rounded: "{rounded.sheet}"
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+    typography: "{typography.control}"
+    rounded: "{rounded.radius}"
     padding: "10px 16px"
     height: "40px"
   button-primary-hover:
-    backgroundColor: "{colors.print-2}"
+    backgroundColor: "{colors.accent-2}"
   button-secondary:
     backgroundColor: "{colors.raised}"
     textColor: "{colors.ink}"
-    typography: "{typography.button}"
-    rounded: "{rounded.sheet}"
+    typography: "{typography.control}"
+    rounded: "{rounded.radius}"
     padding: "10px 16px"
     height: "40px"
   button-secondary-hover:
-    backgroundColor: "{colors.inset}"
-  button-titleblock-primary:
-    backgroundColor: "{colors.print-ink}"
-    textColor: "{colors.print}"
-    rounded: "{rounded.sheet}"
-    padding: "10px 16px"
-  input:
+    backgroundColor: "{colors.paper}"
+  header-bar:
+    backgroundColor: "{colors.sheet}"
+    textColor: "{colors.ink}"
+    typography: "{typography.title}"
+    padding: "0 8px"
+  header-link:
+    textColor: "{colors.ink-2}"
+    typography: "{typography.control}"
+    rounded: "{rounded.radius}"
+    padding: "8px 10px"
+    height: "36px"
+  field:
     backgroundColor: "{colors.raised}"
     textColor: "{colors.ink}"
-    typography: "{typography.body}"
-    rounded: "{rounded.sheet}"
+    typography: "{typography.body-lg}"
+    rounded: "{rounded.radius}"
     padding: "12px"
-  title-block:
-    backgroundColor: "{colors.print}"
-    textColor: "{colors.print-ink}"
-  sheet:
+  card:
     backgroundColor: "{colors.sheet}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.sheet}"
-  figure-cell:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.ink}"
-    padding: "12px 16px"
+    rounded: "{rounded.radius-lg}"
+    padding: "16px 18px 18px"
   tag:
     typography: "{typography.label}"
-    rounded: "{rounded.sheet}"
-    padding: "3px 8px"
+    rounded: "{rounded.pill}"
+    padding: "3px 10px"
+  live-pill:
+    backgroundColor: "{colors.ok-soft}"
+    textColor: "{colors.ok}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.pill}"
+    padding: "3px 10px 3px 9px"
+  crew-avatar:
+    backgroundColor: "{colors.raised}"
+    textColor: "{colors.k-cage}"
+    rounded: "{rounded.radius}"
+    size: "40px"
+  crew-avatar-bench:
+    rounded: "{rounded.radius}"
+    size: "46px"
+  board-column:
+    backgroundColor: "{colors.sheet}"
+    rounded: "{rounded.radius-lg}"
+    padding: "12px"
   status-note:
     backgroundColor: "{colors.raised}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.sheet}"
-    padding: "10px 12px"
-  status-note-waiting:
-    backgroundColor: "{colors.inset}"
-  pinned-note:
-    backgroundColor: "{colors.note}"
-    textColor: "{colors.note-ink}"
-    rounded: "{rounded.sheet}"
-    padding: "10px 12px"
-  crew-chip:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.sheet}"
-    padding: "10px 14px"
-  crew-chip-selected:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.on-accent}"
-  request-row:
-    backgroundColor: "{colors.raised}"
-    textColor: "{colors.ink}"
+    rounded: "{rounded.radius}"
     padding: "10px 12px"
   dialog:
     backgroundColor: "{colors.sheet}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.sheet}"
-    padding: "20px"
+    rounded: "{rounded.radius-lg}"
+    padding: "22px"
     width: "480px"
+  segmented-tray:
+    backgroundColor: "{colors.btn}"
+    rounded: "{rounded.tray}"
+    padding: "4px"
+  segmented-tab:
+    textColor: "{colors.muted}"
+    typography: "{typography.control}"
+    rounded: "{rounded.inner}"
+    padding: "8px 12px"
+    height: "40px"
+  segmented-tab-selected:
+    backgroundColor: "{colors.sheet}"
+    textColor: "{colors.ink}"
+  skill-dot:
+    rounded: "{rounded.round}"
+    size: "24px"
+  bench-action:
+    backgroundColor: "{colors.raised}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.radius}"
+    padding: "16px"
+    height: "72px"
+  plan-box:
+    rounded: "{rounded.tray}"
+    padding: "10px 14px"
+    height: "66px"
 ---
 
 # Design System: Production Planner
 
 ## Overview
 
-**Creative North Star: "The Day's Drawing Set"**
+**Creative North Star: "The Planning Timeline"**
 
-Every screen is an engineering drawing sheet for today's production. Pale drafting paper with a two-weight blue grid sits behind everything; work lives on near-white sheets ruled in blue-grey; a cyanotype title block runs across the top of every page carrying the sheet name and the live plan figures in labelled cells. The ink is deep Prussian blue, and the only loud colour is a redline orange-red for faults and shortfalls.
+The day is laid out as a planning timeline: calm white sheets on a cool slate-white page, where the bench colours carry the work. Everything else stays quiet. Slate ink, light 1px rules and soft rounded corners hold the structure. One indigo accent marks actions, selection and focus. The pastel bench colours, taken from the team's own plan picture, tell you whose work a thing is at a glance. The user picked this look on 2026-12-10 (mockup #3 of 15, the Kanban/Gantt/Calendar timeline style). The direction was pinned by the user, so there was no concept roll. It replaces the old blueprint world of grid paper, condensed capitals and navy print colours, which is gone.
 
-The system is dense and precise at the desk (Management, Summary, History) and glanceable at arm's length on bench iPads under bright factory light. It is professional and plain: standard web controls, condensed capitals for labels and figures, tabular numerals everywhere. It deliberately refuses the dark-slate, rounded-card, neon-accent dashboard look, and it never gamifies: no cartoon characters, stars, playful names or toy colours.
+There are two densities. At the desk (Plan, Board, Summary, History, Lists, Setup) the screens are dense and precise, with tabular figures and compact controls. On the bench iPads they are glanceable at arm's length under bright light and used with gloves on, so type is very large and targets are big. Titles, labels and numbers carry the meaning. Nothing explains itself in prose.
 
-The screen speaks only in titles, labels and numbers. There is no instructional or helper text; the drawing itself explains the work.
+Keep it simple. This is a first working system, and more can be added later.
 
 **Key Characteristics:**
-- Blueprint grid paper ground (16px minor, 80px major), fixed behind the page.
-- Cyanotype title block header with labelled data cells divided by thin white rules.
-- Near-white sheets with 1px blue-grey rules and rounded corners (14px sheets, 8px controls); flat, no resting shadows.
-- Sections divided by ruled lines, not by separate floating cards.
-- Barlow for text, Barlow Condensed capitals for labels and figures, tabular numerals.
-- Status always carried by words plus a coloured rule, never by colour alone.
+- Cool slate-white page, white sheets, 1px light rules, 10px and 16px corners, pills for tags.
+- One typeface, Plus Jakarta Sans (400–800), in sentence case with tabular figures.
+- One indigo accent for action, selection and focus. Bench colours mark whose work it is.
+- Status is always a word, often in a pill, and never colour alone.
+- Bench iPads use very large type and touch targets of 52–72px.
+- The plan picture keeps the team's paper format, including its capitals.
 
 ## Colors
 
-A cool drafting palette of paper, Prussian ink and cyanotype blue, with three state colours used only to mark state.
+Slate neutrals, one indigo accent, and a family of pastel bench colours, each with a strong stroke and a soft fill. Token names are the custom properties in `public/css/blueprint.css`. That file name is legacy, but the system inside it is this one.
 
 ### Primary
-- **Cyanotype Print** (print): the title block background and the fill of every primary button. Hover lifts to **Lighter Print** (print-2); the button edge and the title block's bottom rule are **Deep Print** (print-deep).
-- **Drafting Blue** (accent): links, focus outlines, in-progress status, selected crew chips, the active phase tab, drop targets. Its soft wash (accent-soft) backs selected and in-progress fills.
-
-### Secondary
-- **Redline** (red, red-soft): faults, shortfalls ("Did 30 of 36"), faulty-unit requests, errors, people marked away.
-- **Signal Amber** (amber, amber-soft): waiting-on-someone states, help requests, manual crew placements, the "Reported" request state.
-- **Pass Green** (ok, ok-soft): "Hit target", done requests.
-
-### Tertiary
-- **Markup Yellow** (note, note-rule, note-ink): pinned notes only; a markup note stuck on the sheet.
-- **Bench keys** (k-cage, k-assembly, k-testing, k-hardware, k-packing) and **network keys** (verizon, global): the outline and initials colour of crew badges and station icons, always paired with initials or a station code.
+- **Planning Indigo** (accent): primary buttons, the selected block tab, links, the caret, focus outlines and the header's logo tile. Hover and pressed use **Deep Indigo** (accent-2). **Indigo Wash** (accent-soft) is the focus ring on fields, the hover ring on clickable notes and the fill behind "in progress" and stock states. **Indigo Line** (accent-line) is the text selection colour.
 
 ### Neutral
-- **Drafting Paper** (paper) with **Grid Lines** (grid-minor, grid-major): the page ground.
-- **Sheet White** (sheet): every work surface, dialog and figure cell. **Raised White** (raised): fields, secondary buttons, request rows, note cards. **Inset** (inset): waiting notes, done rows, secondary-button hover. **Button Grey** (btn, btn-hover): unselected phase tabs and stepper segments.
-- **Prussian Ink** (ink): all body text and headings. **Ink 2** (ink-2): dialog field labels, done-row text. **Muted Ink** (muted): table headers, figure labels, sub-lines.
-- **Rule** (rule): internal dividers and the 1px gaps between ruled cells. **Strong Rule** (rule-strong): sheet, field and button outlines.
-- **Title-block lettering** (print-ink, print-muted, print-rule): white values, pale-blue labels and the white cell dividers inside the title block.
+- **Slate White** (paper): the page.
+- **Sheet White** (sheet / raised): sheets, cards, columns, dialogs, fields and secondary buttons.
+- **Cool Inset** (inset): headline wells, waiting and done rows, and hovered ghost links.
+- **Button Slate** (btn / btn-hover): the segmented control tray and empty skill pips.
+- **Hairline** (rule) and **Strong Hairline** (rule-strong): the 1px borders on sheets and on controls.
+- **Slate Ink** (ink): text. **Ink 2** (ink-2) is secondary text, **Muted** (muted) is labels and captions, and **Faint** (faint) is placeholders and header labels.
+- **Dark tile** (print family): reserved for figures that must stand out, with print-ink text on it.
+
+### State
+- **OK green** (ok / ok-soft): Live, "Hit target" and done.
+- **Amber** (amber / amber-soft): help requests, delay notes and approval warnings.
+- **Red** (red / red-soft): short, faulty, offline and errors.
+- **Note yellow** (note / note-rule / note-ink): pinned notes on the board.
+- **Scrim** (scrim): the slate-ink veil behind dialogs.
+
+### Bench colour key
+The strong colour is for strokes, dots, badge initials and the bench title tile. The soft colour is the pastel fill.
+
+| Bench | Strong | Soft |
+|---|---|---|
+| Production Cage | k-cage (slate) | k-cage-soft |
+| Sub Assembly | k-sub (violet) | k-sub-soft |
+| Assembly | k-assembly (red) | k-assembly-soft |
+| Testing | k-testing (blue) | k-testing-soft |
+| Hardware Check | k-hardware (green) | k-hardware-soft |
+| Packaging build-up | k-packing (pink) | k-packing-soft |
+| Packing | k-final (amber) | k-final-soft |
+
+Networks: Verizon (verizon, red) and Global (global, blue). The slugs are historical: `k-packing` is **Packaging build-up** and `k-final` is **Packing**.
 
 ### Named Rules
-**The State-Only Colour Rule.** Red, amber and green mark state and nothing else. They never decorate a heading, a section or a button at rest.
+**The One Accent Rule.** Indigo means "act here" or "this is selected". Nothing decorative is indigo.
 
-**The Words-First Status Rule.** Every status is a word in condensed capitals inside a 1px rule of its colour (Waiting, Hit target, Did 30 of 36, Sent, Responding, Reported). Colour reinforces; it never carries meaning alone. The connection light sits next to the word "Live" or "Offline"; crew badges carry initials.
+**The Bench Owns Its Colour Rule.** Each bench colour belongs to its bench and nothing else. A new surface uses the token, never a lookalike hue.
+
+**The Word First Rule.** Status is never shown by colour alone. It is always a word ("Live", "Hit target", "Short", "Waiting"), often in a pill, and sometimes backed by a dashed or solid border.
 
 ## Typography
 
-**Display Font:** Barlow Condensed (with Barlow, Arial Narrow)
-**Body Font:** Barlow (with Segoe UI, system-ui)
+**Display Font:** Plus Jakarta Sans (with Segoe UI, system-ui, -apple-system, sans-serif)
+**Body Font:** Plus Jakarta Sans
+**Label Font:** Plus Jakarta Sans (`--font-label` is an alias of `--font`)
 
-**Character:** A drafting-office pairing: the condensed capitals read like title-block lettering and dimension callouts; plain Barlow carries names and sentences. Tabular numerals are set on the body so every figure lines up.
+**Character:** This is one user-pinned geometric sans in weights 400, 500, 600, 700 and 800. Weight does the work that capitals and condensed faces did in the old world. It is set in sentence case with tabular figures throughout.
 
 ### Hierarchy
-- **Display** (Barlow Condensed 600, 26px, uppercase, 0.05em): the sheet name in the title block (Production Planner, Floor Board). 23px under 700px.
-- **Headline** (Barlow Condensed 600, 22px, 0.02em): title-block values and the connection state; dialog titles (uppercase, 0.04em). 19px under 700px.
-- **Title** (Barlow Condensed 600, 19px, uppercase, 0.06em): sheet headings, ruled off by a 1px rule beneath.
-- **Body** (Barlow 400, 16px, 1.4): names, batch text, request text. Fields stay at 16px so iOS never zooms.
-- **Button** (Barlow 600, 15px): every button label, sentence case.
-- **Label** (Barlow Condensed 600, 13-15px, uppercase, 0.05-0.1em): title-block cell labels (13px, 0.1em), table headers and figure labels (14px, 0.07em), status tags (14px, 0.05em), dialog field labels (15px, 0.04em).
+- **Bench display** (figure-hero, bench-job, figure-capacity, bench-request, bench-stat; 700–800, 40–56px): the job, the request and the key figure on the bench iPads, plus the big capacity and result numbers on the Plan page.
+- **Figures** (figure-lg, figure, figure-sm; 700, 24–32px): stat tiles on Board, Summary and History, and job quantities.
+- **Bench title** (700, 28px): the bench name in a tile filled with its bench colour.
+- **Headline** (800, 22px): dialog titles, order cards and bench request buttons.
+- **Title** (title-lg 20px, title-emphasis 19px, title 18px, card-title 17px; 700–800): the app name in the header, column heads and card heads.
+- **Body** (400, 15px, line-height 1.45) and **Body large** (16px): page text, messages and every field. Fields are always 16px so iOS does not zoom.
+- **Control** (700, 14px): buttons and tabs.
+- **Caption / Label / Micro** (600–700, 13 / 12 / 11px): header labels, sub-lines, tags and skill counts.
 
 ### Named Rules
-**The Lettering Rule.** Labels, headers, tags and figures are condensed capitals; names, batch text and button labels are plain Barlow in sentence case. Never set a running sentence in capitals.
+**The One Face Rule.** Plus Jakarta Sans is the only typeface. Hierarchy comes from size and weight (400–800), never from a second family.
 
-**The Tabular Rule.** Numbers are always tabular so targets, counts and times align in columns and title-block cells.
+**The Sentence Case Rule.** Use sentence case everywhere. The only exception is the plan picture (see Components).
 
 ## Layout
 
-The page ground is the grid: 16px minor squares with an 80px major grid, fixed to the viewport. The title block is sticky at the top, full width, a single wrapping row of cells: sheet name, then labelled data cells (date, plan state, target, connection), then actions pushed to the right. Each cell is divided by a 1px white rule; the block ends in a 3px deep-print rule.
-
-Work sits below on sheets. Inside a sheet, regions are separated by rules rather than nested cards: figure strips and station grids use a 1px gap over a rule-coloured background so the gaps draw the lines. The floor board is a row of bench columns (Cage, Assembly, Testing, Hardware, Packing), each a sheet holding its batch status notes.
-
-Spacing runs on a small step (6, 8, 12, 16, 20px): 8px between controls, 10-12px inside notes and rows, 12-16px inside figure cells, 20px inside dialogs. Buttons are at least 40px tall; dialog fields are 12px padded at 16px type.
-
-Breakpoints at 1150px (Management layout), 900px (crew board stacks to one column) and 700px (title block stacks: sheet name takes the full row, cells wrap with rules beneath, request rows fold to icon plus body).
+Pages run inside a centred column (Lists caps at 1120px) on the slate-white page, under a sticky white header bar. Work sits on white sheets separated by 12–18px gaps. Spacing follows 4 / 8 / 12 / 16 / 22px. The floor board is a five-column grid with 12px gaps that scrolls sideways on narrow screens. Bench screens are one screen on a sideways iPad: block tabs and request buttons along the top, the job on the left and the team on the right. The main breakpoint is 700px, where header cells wrap and lose their dividers. Two-panel layouts stack at 900px.
 
 ## Elevation & Depth
 
-Flat. Sheets, notes, figures and rows sit on the paper with a 1px rule and no shadow; depth comes from the paper-to-sheet tone step and the rules. Shadows appear only on things that float above the drawing for a moment: dialogs, toasts and tooltips, and a chip being dragged. Hover on a clickable note draws a soft accent ring rather than lifting it.
+The system is flat. Depth comes from white sheets on a pale page with 1px hairlines. Shadows are rare and soft, and they mark something lifted: a dialog, the PIN sheet, the selected segment or a dragged card.
 
 ### Shadow Vocabulary
-- **Dialog float** (`box-shadow: 0 24px 48px -24px rgba(15, 39, 71, 0.55)`): floor dialogs. The PIN box uses a deeper `0 30px 60px -30px rgba(0, 0, 0, 0.6)` over the print-blue ground.
-- **Drag ghost** (`box-shadow: 0 8px 24px rgba(15, 39, 71, 0.23)`): a crew chip in mid-drag.
-- **Popover** (`box-shadow: 0 8px 20px rgba(15, 39, 71, 0.2)` to `0 18px 40px rgba(15, 39, 71, 0.25)`): history tooltips, Management toasts and alerts.
-- **Hover ring** (`box-shadow: 0 0 0 3px var(--accent-soft)`): clickable status notes.
+- **Sheet lift** (`0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 20px -12px rgba(15, 23, 42, 0.18)`, `--shadow`): a raised sheet.
+- **Dialog** (`0 1px 2px rgba(15, 23, 42, 0.06), 0 24px 48px -20px rgba(15, 23, 42, 0.35)`): floor dialogs.
+- **Selected segment** (`0 1px 2px rgba(15, 23, 42, 0.1)`): the chosen Lists tab.
+- **Hover ring** (`0 0 0 3px` accent-soft): clickable status notes.
 
 ### Named Rules
-**The Flat Sheet Rule.** Nothing on the paper casts a shadow at rest. If it is part of the drawing, it is outlined; only transient things float.
+**The Flat Sheet Rule.** Sheets sit flat on a hairline. A shadow means the thing has lifted off the page.
 
 ## Shapes
 
-Rounded drafting forms (Ethan asked for softer corners, 2026-11-23): 14px on sheets, station cards, job cards and the block title; 8px on buttons, fields, tags, notes, badges and dialogs; 2px on photos. The only round shapes are the connection light, skill dots, and scrollbar thumbs. Borders are 1px throughout (strong rule for outlines, light rule for dividers); the one heavy stroke is the 3px rule under the title block. Dragging uses a 2px dashed drop outline.
+Corners are soft and consistent. Controls, fields, notes and badges use 10px (`--radius`). Sheets, cards, board columns and dialogs use 16px (`--radius-lg`). Tags, the Live pill, board magnets and team heads are full pills (999px). The segmented control is a 12px tray with 9px segments inside it, and the header logo tile also uses 9px. Plan-picture boxes use 12px and its headline uses 24px. Tiny marks (skill pips, swatches, chart keys) use 2px. Dots and skill dots are circles. Borders are 1px all round. A 2px border is reserved for an "on" state and for the plan picture's boxes.
 
 ## Components
 
+### Header bar
+A white sticky bar with a 1px bottom hairline. On the left is the app name (title, 800) beside a 30px indigo logo tile drawn as an SVG. Then come labelled cells, each divided by a 1px hairline: a faint 12px label over a 16px/800 value, for example Date, Plan, Target and Connection. Actions sit on the right as 36px secondary buttons or borderless links that pick up an inset wash on hover. The primary header action is indigo. Below 700px, the cells wrap and lose their dividers.
+
 ### Buttons
-Plain, solid and unmistakably clickable.
-- **Shape:** 8px corners, 1px border, 40px minimum height, 10px 16px padding.
-- **Primary:** cyanotype print fill with white lettering and a deep-print edge (Release plan, Resolved, Received).
-- **Hover / Focus:** fill lifts to lighter print over 0.12s; focus is a 2px drafting-blue outline offset 2px.
-- **Secondary:** white with ink text and a strong-rule outline (Save draft, + Note); hover goes to inset with an ink-2 edge.
-- **Title-block buttons:** transparent with white lettering and a translucent white outline; the title block's primary is inverted (white fill, print text). External links carry a small drawn arrow.
+- **Shape:** gently rounded (10px), at least 40px tall, 14px/700 text.
+- **Primary:** indigo fill, white text, padding 10px 16px. Hover deepens to accent-2.
+- **Secondary:** white fill, strong hairline border, ink text. Hover moves to the page tone with a slate-400 border.
+- **Link:** a bare underlined 12px/600 word inside notes.
 - **Disabled:** 50% opacity.
-
-### Tags
-- **Style:** condensed capitals in a 1px rule of the state colour with its soft wash behind (Responding, Sent, Reported, Waiting, Hit target).
-- **State:** neutral (muted ink, strong rule), in progress (accent), hit (ok), short (red), help/reported (amber).
-
-### Cards / Containers
-- **Corner Style:** 3px.
-- **Background:** sheet white.
-- **Shadow Strategy:** none (see Elevation & Depth).
-- **Border:** 1px strong rule; the heading is ruled off with a 1px light rule.
-- **Internal Padding:** 12-16px.
+- **Focus:** 2px indigo outline, offset 2px.
 
 ### Inputs / Fields
-- **Style:** white field, 1px strong-rule outline, 3px corners, 16px Barlow, placeholder in a mid blue-grey.
-- **Focus:** border turns drafting blue with a 2px accent-soft outline.
-- **In the title block:** translucent white field with a white outline and dark colour scheme for the date picker.
+- **Style:** white, 1px strong hairline, 10px corners, 16px text. Dialog fields have 12px padding.
+- **Focus:** the border turns indigo with a 3px indigo-wash outline.
 
-### Navigation
-The title block is the navigation. Page links are title-block buttons on the right (Requests with a red count, Floor board, Day summary, History, Workers, Setup, Lock). Management's daily flow is a four-step stepper (Who's in, Work mix, Benches, Review and release): numbered segments in sheet white, the current step washed in accent-soft with a drafting-blue edge. Phase tabs (Start, Second, Finish) are button-grey segments; the active one is filled drafting blue.
+### Cards / Sheets
+- **Corner style:** 16px. **Background:** white. **Border:** 1px hairline. **Internal padding:** 16–18px.
+- **Labelled figures:** white tiles with a 13px muted label over an 800 value, in a wrapping strip with 12px gaps.
 
-### Title Block (signature)
-Full-width cyanotype header with its own faint 16px white grid. The sheet name in condensed capitals, then cells that each pair a small pale-blue label with a large white value (Day, Plan, Target, Packed, Connection). A target cut below plan turns soft orange (#ffc98a) and shows the planned figure beside it. Cells are divided by 1px white rules; on phones they stack with rules beneath.
+### Tags / Pills
+A word in a full pill with a 1px currentColor border (12px/700, padding 3px 10px). The **Live** pill is green on a green wash with a dot, and turns red when offline. Message tags and board magnets follow the same pill form. An empty magnet is dashed.
 
-### Figure Strip
-A ruled strip of labelled figures: cells sit on a rule-coloured ground with 1px gaps so the gaps draw the grid lines; each cell has a muted condensed label over a condensed figure.
+### Crew badges
+Initials in a 10px-rounded square: 40px on the Plan page, 46px on bench screens, and 28–32px for the small icons. The bench colour (`--k`) sets the initials and a 1px border, over a 9% tint of that colour on white. The badge takes its bench from a kind class (`kind-assembly`, `kind-sub`/`kind-subAssembly`, `kind-testing`, `kind-hardware`, `kind-packing`, `kind-finalPackaging`). Network badges take Verizon or Global.
 
-### Batch Status Note (signature)
-The kanban sticky note: one per batch per bench on the floor board. White card, 1px outline and 3px corners, batch name in bold, a sub-line with a small configuration swatch, and a status tag. The outline takes the state colour (accent in progress, ok on hit, red on short); waiting notes go inset grey. Clickable notes show the accent hover ring. This bordered card is a confirmed exception to the ruled-sections rule: it is the user's sticky-note concept.
-
-### Pinned Note
-Markup yellow with a gold rule and dark brown text, bold pre-line text, an optional photo and a small meta line with underlined text actions. Used only for notes pinned to a bench or to everyone.
-
-### Crew Chips and Badges
-Draggable crew chips are bordered (1px strong rule, 3px corners, 10px 14px padding, 600 weight) because they are drag handles; this is a confirmed exception to the ruled-sections rule. Selected chips fill drafting blue; away chips go red-soft with a red edge; manual placements get an amber edge. Crew badges and station icons are small 3px squares outlined in the bench key colour with a 9% wash and condensed initials or station code. Skill shows as filled dots.
-
-### Request Rows
-A single bordered list with rows ruled by 1px dividers: a 40px outlined icon square (help amber, stock accent, faulty red, each with a drawn SVG icon), title and sub-line, a status tag, and a primary action. Open help requests pulse amber (disabled under reduced motion); done rows go inset.
+### Floor board columns
+Five white 16px columns (Cage, Assembly, Testing, Hardware, Packing). Each head has a 10px bench-colour dot before its 18px title. Each batch is a **status note**: a white 10px card with a 1px border and a status word in a small bordered label. In progress, it gets an indigo border and wash. Hit target is green. Short is red. Waiting uses the inset fill. Work carried over from an earlier day is dashed. **Pinned notes** are yellow with a yellow rule.
 
 ### Dialogs
-Sheet-white, 480px max, 20px padding, 1px strong rule, 3px corners, dialog-float shadow over a 42% Prussian scrim. Uppercase condensed title, condensed-capital field labels, actions right-aligned.
+A centred white sheet up to 480px wide, with 16px corners, 22px padding and the dialog shadow, over the slate scrim. The title is 22px. Labels are 15px/700 in ink-2 and sit above full-width 16px fields. Actions are right-aligned. Request dialogs lead with a 38px icon tile tinted in the request's state colour.
 
-### PIN Screen
-A sheet-white box (420px max) on a cyanotype print ground carrying the blueprint grid in white; condensed title, wide-tracked 20px PIN field, full-width 46px primary button, error in redline.
+### Lists tab segmented control
+A button-slate tray (12px corners, 4px padding) holding equal segments (9px corners, 40px tall, muted 14px text). On hover a segment gets a translucent white wash. The selected segment is white with ink text and the selected-segment shadow.
+
+### Skill dots
+Up to three 24px circles per skill with a 2px strong hairline ring. Filled dots and the hover ring take the skill's bench colour (Sub Assembly violet, Assembly red, Testing blue, Hardware Check green, Packaging build-up pink). The count is also given in text, so colour is never the only signal.
+
+### Bench screens (iPad)
+The bench title is white 28px text in a tile filled with its bench colour. Block tabs show the block name and its clock times, with the active block filled in bench colour and the current block marked "Now". Request buttons (Need help, Stock request, Report faulty) are at least 72px tall with 22px text and an icon, or 52px in the one-screen top bar. An open help request pulses amber, and the pulse stops under reduced motion. The job is set at 54px/800 with the per-unit count in bench colour. Team ticks are full-width rows.
+
+### Plan picture (the exception)
+The plan picture is the team's paper format redrawn: lanes by three blocks, with names under the boxes. It keeps that paper's capitals on the **activity heads, block heads and notes** headings (uppercase, tracked 0.03–0.08em). Everything else in it is sentence case. The headline sits in an inset well with a dashed 2px border and 24px corners. Each job is a 12px box with a 2px bench-colour stroke on its pastel fill. Unfilled time is a dashed slate box. The picture uses plain hex values rather than `color-mix()` so that the downloaded image renders correctly. Its strokes are the bright members of each bench ramp: Hardware #16a34a, Packaging build-up #db2777 and Packing #d97706.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep the blueprint grid on the page ground (16px minor, 80px major). The user asked for it; the detector rule codex-grid-background is ignored on purpose in `.impeccable/config.json`.
-- **Do** open every page with the cyanotype title block, its labelled cells carrying real plan data.
-- **Do** divide regions inside a sheet with 1px rules or 1px gaps over the rule colour, not with nested cards.
-- **Do** set every status as a word in condensed capitals inside a 1px rule of its state colour.
-- **Do** use 3px corners and 1px borders everywhere; keep buttons at least 40px tall and fields at 16px type.
-- **Do** draw icons as inline SVG in the text colour.
-- **Do** keep numerals tabular.
+- **Do** take every colour from the blueprint.css tokens, and use bench tokens only for their own bench.
+- **Do** use Plus Jakarta Sans at 400–800, in sentence case, with tabular figures.
+- **Do** use 10px corners for controls, 16px for sheets, and pills for tags.
+- **Do** show every status as a word. Colour only supports it.
+- **Do** give bench iPad targets at least 52px, and 72px for request buttons.
+- **Do** keep the plan picture's capitals on its activity heads, block heads and notes, and only there.
+- **Do** keep it simple. Add to the system only when a real screen needs it.
 
 ### Don't:
-- **Don't** add instructional or helper text: titles, labels and numbers only.
-- **Don't** show status by colour alone; pair every colour with a word, initials or a code.
-- **Don't** put shadows on resting sheets, notes, chips or rows; only dialogs, popovers and drag ghosts float.
-- **Don't** add bordered cards inside sheets. The only confirmed exceptions are batch status notes on the floor board and draggable crew chips.
-- **Don't** use red, amber or green for decoration; they mark state only.
-- **Don't** gamify: no cartoon characters, stars, playful names or toy colours.
-- **Don't** drift toward the dark-slate, rounded-card, neon-accent dashboard look.
+- **Don't** change the app's names, labels or wording in a restyle.
+- **Don't** add instructional or helper text. Use titles, labels and numbers only.
+- **Don't** use one-sided thick borders (side stripes) as accents.
+- **Don't** show status by colour alone.
+- **Don't** bring back the blueprint look: grid-paper backgrounds, condensed capitals or navy print colours.
+- **Don't** add a second typeface or set UI text in capitals outside the plan picture.

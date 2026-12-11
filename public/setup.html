@@ -8,7 +8,7 @@
   <style>
 
     .container { max-width: 860px; margin: 0 auto; padding: 20px 20px 48px; }
-    h2 { margin: 0 0 10px; font-size: 20px; }
+    h2 { margin: 0 0 10px; font-size: 17px; }
     h3 { margin: 18px 0 8px; font-size: 16px; }
     p { line-height: 1.5; }
     .subtitle { color: var(--muted); margin: 0 0 20px; }
@@ -16,9 +16,9 @@
 
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 20px;
       margin-bottom: 18px;
     }
 
@@ -28,13 +28,13 @@
       width: 100%;
       padding: 11px 12px;
       border-radius: var(--radius);
-      border: 1px solid var(--border);
-      background: var(--inset);
+      border: 1px solid var(--rule-strong);
+      background: var(--raised);
       color: var(--text);
       font-size: 16px;
     }
 
-    input:focus { outline: none; border-color: var(--accent); }
+    input:focus { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
 
     button {
       padding: 11px 16px;
@@ -47,7 +47,7 @@
       cursor: pointer;
     }
 
-    button.secondary { background: var(--btn); color: var(--text); }
+    button.secondary { background: var(--raised); color: var(--text); border: 1px solid var(--rule-strong); }
     button.small { padding: 6px 10px; font-size: 13px; }
     button:disabled { opacity: 0.6; cursor: wait; }
 

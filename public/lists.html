@@ -13,29 +13,24 @@
     .tabs {
       display: flex;
       flex-wrap: wrap;
+      gap: 4px;
       margin: 0 0 16px;
-      border: 1px solid var(--rule-strong);
-      border-radius: var(--radius);
-      background: var(--sheet);
-      overflow: hidden;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--btn);
     }
     .tabs button {
       flex: 1 1 auto;
-      min-height: 44px;
-      padding: 10px 16px;
+      min-height: 40px;
+      padding: 8px 12px;
       border: 0;
-      border-right: 1px solid var(--rule);
-      border-radius: 0;
+      border-radius: 9px;
       background: transparent;
-      color: var(--ink-2);
-      font-family: var(--font-label);
-      font-size: 16px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      color: var(--muted);
+      font-size: 14px;
     }
-    .tabs button:last-child { border-right: 0; }
-    .tabs button:hover { background: var(--inset); }
-    .tabs button[aria-selected="true"] { background: var(--print); color: var(--print-ink); }
+    .tabs button:hover { background: rgba(255, 255, 255, 0.6); color: var(--ink); }
+    .tabs button[aria-selected="true"] { background: var(--sheet); color: var(--ink); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1); }
 
     section.card { padding: 16px 18px 18px; }
     section.card > h2 { margin: 0 0 4px; }
@@ -67,9 +62,7 @@
       border-bottom: 1px solid var(--rule-strong);
       font-family: var(--font-label);
       font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
+      font-weight: 700;
       color: var(--muted);
     }
     table.list tfoot td { border-bottom: 0; padding-top: 14px; }
@@ -109,9 +102,9 @@
       text-align: center;
       font-family: var(--font-label);
       font-size: 18px;
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.1;
-      box-shadow: inset 0 0 0 1px rgba(15, 39, 71, 0.25);
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.25);
     }
     .disc span { display: block; max-width: 108px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .config label {
@@ -119,9 +112,7 @@
       gap: 3px;
       font-family: var(--font-label);
       font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
+      font-weight: 700;
       color: var(--muted);
     }
     .config input[type="text"] { width: 100%; min-height: 38px; padding: 7px 9px; font-size: 15px; }
@@ -133,9 +124,7 @@
       margin: 20px 0 8px;
       font-family: var(--font-label);
       font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
+      font-weight: 700;
       color: var(--muted);
     }
     .retired-list { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -150,15 +139,13 @@
       color: var(--muted);
       font-weight: 600;
     }
-    .swatch { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(15, 39, 71, 0.3); }
+    .swatch { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.3); }
 
     /* Rates: block lengths and minutes per unit */
     .rate-group { margin-top: 18px; }
     .rate-group h3 {
       margin: 0 0 6px;
       font-size: 18px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
     }
     .rate-group h3 small { margin-left: 8px; font-family: var(--font); font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); }
     table.list.rates th.num,
@@ -188,8 +175,14 @@
       border: 2px solid var(--rule-strong);
       background: transparent;
     }
-    .dot:hover { border-color: var(--accent); }
-    .dot.on { background: var(--accent); border-color: var(--accent); }
+    .dots { --skill: var(--accent); }
+    .dots[data-skill="subAssembly"] { --skill: var(--k-sub); }
+    .dots[data-skill="assembly"] { --skill: var(--k-assembly); }
+    .dots[data-skill="testing"] { --skill: var(--k-testing); }
+    .dots[data-skill="hardware"] { --skill: var(--k-hardware); }
+    .dots[data-skill="packing"] { --skill: var(--k-packing); }
+    .dot:hover { border-color: var(--skill); }
+    .dot.on { background: var(--skill); border-color: var(--skill); }
   </style>
 </head>
 <body>

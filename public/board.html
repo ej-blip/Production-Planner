@@ -6,9 +6,9 @@
   <title>Floor board · Production Planner</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Floor board" />
-  <meta name="theme-color" content="#173f6e" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="apple-touch-icon" href="icons/board.png" />
   <link rel="icon" type="image/png" href="icons/board.png" />
   <link rel="stylesheet" href="css/blueprint.css" />
@@ -19,12 +19,12 @@
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
+      border-radius: var(--radius-lg);
+      padding: 20px;
       margin-bottom: 16px;
       max-width: 900px;
     }
-    .card h2 { margin: 0 0 8px; font-size: 20px; }
+    .card h2 { margin: 0 0 8px; font-size: 17px; }
     .hint { color: var(--muted); line-height: 1.45; margin: 0; }
     .hidden { display: none !important; }
     .desk-bar { margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--rule-strong); border-radius: var(--radius-lg); background: var(--raised); }
@@ -41,14 +41,14 @@
 
     .everyone { margin-bottom: 14px; }
     .everyone-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
-    .everyone-head h2 { margin: 0; font-size: 17px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+    .everyone-head h2 { margin: 0; font-size: 17px; color: var(--ink-2); }
     .pinned-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
     .other-jobs { margin-top: 16px; }
     .other-jobs-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
     .other-job { padding: 10px 12px; background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: var(--radius); }
     .other-job b { display: block; font-size: 16px; font-weight: 600; margin-bottom: 4px; }
     .other-job div { font-size: 14px; color: var(--ink-2); line-height: 1.5; }
-    .other-job span { font-family: var(--font-label); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+    .other-job span { font-family: var(--font-label); font-weight: 700; color: var(--muted); margin-right: 6px; }
     .other-job button { margin-top: 8px; min-height: 36px; padding: 6px 14px; }
 
     .floor {
@@ -60,23 +60,29 @@
     }
     .column {
       background: var(--sheet);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 10px;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
       min-height: 320px;
     }
-    .column-head h2 { margin: 0; font-size: 18px; }
+    .column-head h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 18px; }
+    .column-head h2::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--dot, var(--k-cage)); }
+    .column[data-column="assembly"] { --dot: var(--k-assembly); }
+    .column[data-column="testing"] { --dot: var(--k-testing); }
+    .column[data-column="hardware"] { --dot: var(--k-hardware); }
+    .column[data-column="packing"] { --dot: var(--k-final); }
     .magnets { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; min-height: 22px; }
-    .magnet { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: var(--radius); background: var(--sheet); border: 1px solid var(--rule-strong); color: var(--ink); }
+    .magnet { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: var(--sheet); border: 1px solid var(--rule-strong); color: var(--ink); }
     .magnet.none { color: var(--muted); font-weight: 600; border-style: dashed; }
     .column-foot { margin-top: auto; }
     .column-foot button { width: 100%; }
     .empty { color: var(--muted); font-size: 14px; }
 
     @media (max-width: 900px) {
+      .floor { grid-template-columns: repeat(5, minmax(200px, 1fr)); }
       .column { padding: 8px; }
       .magnet { font-size: 11px; padding: 2px 6px; }
       .column .sticky { padding: 8px; font-size: 13px; }

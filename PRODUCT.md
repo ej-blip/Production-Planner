@@ -34,7 +34,8 @@ A capacity-aware planner built for this floor's real rules: bench limits, tester
 ## Brand Commitments
 - Professional, not gamified. No cartoon characters, game rooms, stars, playful shop names ("Maged's Mart") or toy colours (user, 2026-11-19).
 - No instructional or helper text in the UI: titles, labels and numbers only.
-- The user likes an engineering-blueprint / grid-paper look and wants to steer away from the look every AI-built HTML app shares.
+- The user picked a clean planning-timeline look (white sheets, slate ink, one indigo accent, pastel bench colours, Plus Jakarta Sans) on 2026-12-10, replacing the earlier blueprint / grid-paper look. Keep it simple; more can be added later.
+- Restyles never change the app's names, labels or wording.
 
 ## Evidence on Hand
 - Real staff names and skills (`public/js/starter-data.js`), real configuration presets, and practice seed data (`scripts/seed-practice.mjs`).

@@ -105,27 +105,22 @@ function showPinScreen({ title, intro, pinLabel, allowed, wrongRoleMessage, note
     overlay.innerHTML = `
       <style>
         #plannerPinOverlay { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center;
-          padding: 24px; color: #0f2747; font-family: "Barlow", "Segoe UI", system-ui, sans-serif;
-          background-color: #173f6e;
-          background-image: linear-gradient(rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.12) 1px, transparent 1px),
-            linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
-          background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px; }
-        #plannerPinOverlay .pin-box { width: min(420px, 100%); background: #f9fbfd; border: 1px solid #0f2f55;
-          border-radius: 3px; padding: 22px 22px 18px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6); }
-        #plannerPinOverlay h2 { margin: 0 0 6px; font-family: "Barlow Condensed", "Barlow", sans-serif; font-weight: 600; font-size: 26px;
-          letter-spacing: 0.05em; text-transform: uppercase; }
-        #plannerPinOverlay p { margin: 0 0 14px; color: #4f6785; line-height: 1.45; }
-        #plannerPinOverlay .pin-note { color: #93570a; font-weight: 600; }
-        #plannerPinOverlay label { display: block; margin-bottom: 6px; color: #2c4a6e; font-family: "Barlow Condensed", "Barlow", sans-serif;
-          font-weight: 600; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; }
-        #plannerPinOverlay input { width: 100%; padding: 12px; border-radius: 3px; border: 1px solid #8ea4bf; background: #ffffff;
-          color: #0f2747; font-size: 20px; letter-spacing: 0.2em; margin-bottom: 12px; font-family: inherit; }
-        #plannerPinOverlay input:focus { outline: 2px solid #dde9f7; border-color: #1d5fae; }
-        #plannerPinOverlay button { width: 100%; min-height: 46px; padding: 12px; border: 1px solid #0f2f55; border-radius: 3px; background: #173f6e;
-          color: #f4f8fc; font-family: inherit; font-weight: 600; font-size: 17px; cursor: pointer; }
-        #plannerPinOverlay button:hover { background: #1f4f88; }
+          padding: 24px; color: #0f172a; font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif; background: #f8fafc; }
+        #plannerPinOverlay .pin-box { width: min(400px, 100%); background: #ffffff; border: 1px solid #e2e8f0;
+          border-radius: 16px; padding: 28px 28px 22px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 16px 36px -18px rgba(15, 23, 42, 0.25); }
+        #plannerPinOverlay h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-weight: 800; font-size: 22px; letter-spacing: -0.01em; }
+        #plannerPinOverlay h2::before { content: ""; flex: none; width: 32px; height: 32px; border-radius: 10px; background: #4f46e5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M5 7h9M9 12h10M5 17h7'/%3E%3C/svg%3E") center / 19px no-repeat; }
+        #plannerPinOverlay p { margin: 0 0 14px; color: #475569; line-height: 1.45; }
+        #plannerPinOverlay .pin-note { color: #92400e; font-weight: 600; }
+        #plannerPinOverlay label { display: block; margin-bottom: 6px; color: #475569; font-weight: 600; font-size: 14px; }
+        #plannerPinOverlay input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #cbd5e1; background: #ffffff;
+          color: #0f172a; font-size: 20px; letter-spacing: 0.2em; margin-bottom: 14px; font-family: inherit; }
+        #plannerPinOverlay input:focus { outline: 3px solid #eef2ff; border-color: #4f46e5; }
+        #plannerPinOverlay button { width: 100%; min-height: 48px; padding: 12px; border: 1px solid #4f46e5; border-radius: 12px; background: #4f46e5;
+          color: #ffffff; font-family: inherit; font-weight: 800; font-size: 16px; cursor: pointer; }
+        #plannerPinOverlay button:hover { background: #4338ca; }
         #plannerPinOverlay button:disabled { opacity: 0.6; cursor: wait; }
-        #plannerPinOverlay .pin-message { min-height: 22px; margin: 12px 0 0; font-weight: 600; color: #b9381a; }
+        #plannerPinOverlay .pin-message { min-height: 22px; margin: 12px 0 0; font-weight: 600; color: #b91c1c; }
       </style>
       <form class="pin-box">
         <h2></h2>

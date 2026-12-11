@@ -1,307 +1,357 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-19T00:00:00Z",
+  "generatedAt": "2026-12-11T00:00:00Z",
   "title": "Design System: Production Planner",
   "extensions": {
     "colorMeta": {
-      "print": {
-        "role": "primary",
-        "displayName": "Cyanotype Print",
-        "canonical": "#173f6e",
-        "tonalRamp": [
-          "#071321",
-          "#0c2037",
-          "#102c4d",
-          "#143761",
-          "#45658b",
-          "#7f95af",
-          "#b9c5d4",
-          "#e8ecf0"
-        ]
-      },
       "accent": {
         "role": "primary",
-        "displayName": "Drafting Blue",
-        "canonical": "#1d5fae",
+        "displayName": "Planning Indigo",
         "tonalRamp": [
-          "#091c34",
-          "#0e3057",
-          "#14427a",
-          "#1a5499",
-          "#4a7fbe",
-          "#83a7d2",
-          "#bbcfe7",
-          "#e8eff7"
-        ]
-      },
-      "red": {
-        "role": "secondary",
-        "displayName": "Redline",
-        "canonical": "#b9381a",
-        "tonalRamp": [
-          "#381108",
-          "#5c1c0d",
-          "#822712",
-          "#a33117",
-          "#c76048",
-          "#d89281",
-          "#eac3ba",
-          "#f8ebe8"
-        ]
-      },
-      "amber": {
-        "role": "secondary",
-        "displayName": "Signal Amber",
-        "canonical": "#93570a",
-        "tonalRamp": [
-          "#2c1a03",
-          "#4a2c05",
-          "#673d07",
-          "#814d09",
-          "#a9793b",
-          "#c4a378",
-          "#dfcdb6",
-          "#f4eee6"
-        ]
-      },
-      "ok": {
-        "role": "secondary",
-        "displayName": "Pass Green",
-        "canonical": "#1b7643",
-        "tonalRamp": [
-          "#082314",
-          "#0e3b22",
-          "#13532f",
-          "#18683b",
-          "#499169",
-          "#82b498",
-          "#bbd6c7",
-          "#e8f1ec"
-        ]
-      },
-      "note": {
-        "role": "tertiary",
-        "displayName": "Markup Yellow",
-        "canonical": "#fbf2cf",
-        "tonalRamp": [
-          "#4b493e",
-          "#7e7968",
-          "#b0a991",
-          "#ddd5b6",
-          "#fcf5d9",
-          "#fdf8e5",
-          "#fefbf1",
-          "#fffefa"
-        ]
-      },
-      "paper": {
-        "role": "neutral",
-        "displayName": "Drafting Paper",
-        "canonical": "#e8eff6",
-        "tonalRamp": [
-          "#46484a",
-          "#74787b",
-          "#a2a7ac",
-          "#ccd2d8",
-          "#edf2f8",
-          "#f2f6fa",
-          "#f8fafc",
-          "#fdfdfe"
-        ]
-      },
-      "sheet": {
-        "role": "neutral",
-        "displayName": "Sheet White",
-        "canonical": "#f9fbfd",
-        "tonalRamp": [
-          "#4b4b4c",
-          "#7c7e7e",
-          "#aeb0b1",
-          "#dbdddf",
-          "#fafcfd",
-          "#fcfdfe",
-          "#fdfefe",
-          "#feffff"
+          "#312e81",
+          "#3730a3",
+          "#4338ca",
+          "#4f46e5",
+          "#6366f1",
+          "#a5b4fc",
+          "#c7d2fe",
+          "#eef2ff"
         ]
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Prussian Ink",
-        "canonical": "#0f2747",
+        "displayName": "Slate Ink",
         "tonalRamp": [
-          "#040c15",
-          "#081424",
-          "#0a1b32",
-          "#0d223e",
-          "#3f526c",
-          "#7b889a",
-          "#b7bec8",
-          "#e7e9ed"
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
         ]
       },
-      "rule-strong": {
+      "paper": {
         "role": "neutral",
-        "displayName": "Strong Rule",
-        "canonical": "#8ea4bf",
-        "tonalRamp": [
-          "#2b3139",
-          "#475260",
-          "#637386",
-          "#7d90a8",
-          "#a5b6cc",
-          "#c1cddc",
-          "#dde4ec",
-          "#f4f6f9"
-        ]
+        "displayName": "Slate White"
       },
-      "print-2": {
-        "role": "primary",
-        "displayName": "Lighter Print"
-      },
-      "print-deep": {
-        "role": "primary",
-        "displayName": "Deep Print"
-      },
-      "accent-soft": {
-        "role": "primary",
-        "displayName": "Drafting Blue Wash"
-      },
-      "red-soft": {
-        "role": "secondary",
-        "displayName": "Redline Wash"
-      },
-      "amber-soft": {
-        "role": "secondary",
-        "displayName": "Amber Wash"
-      },
-      "ok-soft": {
-        "role": "secondary",
-        "displayName": "Green Wash"
-      },
-      "note-rule": {
-        "role": "tertiary",
-        "displayName": "Markup Gold Rule"
-      },
-      "note-ink": {
-        "role": "tertiary",
-        "displayName": "Markup Ink"
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet White"
       },
       "inset": {
         "role": "neutral",
-        "displayName": "Inset"
-      },
-      "raised": {
-        "role": "neutral",
-        "displayName": "Raised White"
+        "displayName": "Cool Inset"
       },
       "rule": {
         "role": "neutral",
-        "displayName": "Rule"
+        "displayName": "Hairline"
       },
-      "muted": {
+      "rule-strong": {
         "role": "neutral",
-        "displayName": "Muted Ink"
+        "displayName": "Strong Hairline",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
       },
-      "ink-2": {
-        "role": "neutral",
-        "displayName": "Ink 2"
+      "ok": {
+        "role": "state",
+        "displayName": "OK Green",
+        "tonalRamp": [
+          "#14532d",
+          "#166534",
+          "#15803d",
+          "#16a34a",
+          "#22c55e",
+          "#86efac",
+          "#dcfce7",
+          "#f0fdf4"
+        ]
       },
-      "print-ink": {
-        "role": "neutral",
-        "displayName": "Title-block Lettering"
+      "red": {
+        "role": "state",
+        "displayName": "Signal Red",
+        "tonalRamp": [
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#dc2626",
+          "#ef4444",
+          "#fca5a5",
+          "#fee2e2",
+          "#fef2f2"
+        ]
       },
-      "print-muted": {
-        "role": "neutral",
-        "displayName": "Title-block Label"
+      "amber": {
+        "role": "state",
+        "displayName": "Help Amber",
+        "tonalRamp": [
+          "#78350f",
+          "#92400e",
+          "#b45309",
+          "#d97706",
+          "#f59e0b",
+          "#fcd34d",
+          "#fef3c7",
+          "#fffbeb"
+        ]
+      },
+      "note": {
+        "role": "state",
+        "displayName": "Note Yellow",
+        "tonalRamp": [
+          "#713f12",
+          "#854d0e",
+          "#a16207",
+          "#ca8a04",
+          "#eab308",
+          "#fde047",
+          "#fef9c3",
+          "#fefce8"
+        ]
+      },
+      "k-cage": {
+        "role": "bench",
+        "displayName": "Production Cage slate",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "k-sub": {
+        "role": "bench",
+        "displayName": "Sub Assembly violet",
+        "tonalRamp": [
+          "#4c1d95",
+          "#5b21b6",
+          "#6d28d9",
+          "#7c3aed",
+          "#8b5cf6",
+          "#c4b5fd",
+          "#ede9fe",
+          "#f5f3ff"
+        ]
+      },
+      "k-assembly": {
+        "role": "bench",
+        "displayName": "Assembly red",
+        "tonalRamp": [
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#dc2626",
+          "#ef4444",
+          "#fca5a5",
+          "#fee2e2",
+          "#fef2f2"
+        ]
+      },
+      "k-testing": {
+        "role": "bench",
+        "displayName": "Testing blue",
+        "tonalRamp": [
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#3b82f6",
+          "#93c5fd",
+          "#dbeafe",
+          "#eff6ff"
+        ]
+      },
+      "k-hardware": {
+        "role": "bench",
+        "displayName": "Hardware Check green",
+        "tonalRamp": [
+          "#14532d",
+          "#166534",
+          "#15803d",
+          "#16a34a",
+          "#22c55e",
+          "#86efac",
+          "#dcfce7",
+          "#f0fdf4"
+        ]
+      },
+      "k-packing": {
+        "role": "bench",
+        "displayName": "Packaging build-up pink",
+        "tonalRamp": [
+          "#831843",
+          "#9d174d",
+          "#be185d",
+          "#db2777",
+          "#ec4899",
+          "#f9a8d4",
+          "#fce7f3",
+          "#fdf2f8"
+        ]
+      },
+      "k-final": {
+        "role": "bench",
+        "displayName": "Packing amber",
+        "tonalRamp": [
+          "#78350f",
+          "#92400e",
+          "#b45309",
+          "#d97706",
+          "#f59e0b",
+          "#fcd34d",
+          "#fef3c7",
+          "#fffbeb"
+        ]
+      },
+      "verizon": {
+        "role": "network",
+        "displayName": "Verizon red",
+        "tonalRamp": [
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#dc2626",
+          "#ef4444",
+          "#fca5a5",
+          "#fee2e2",
+          "#fef2f2"
+        ]
+      },
+      "global": {
+        "role": "network",
+        "displayName": "Global blue",
+        "tonalRamp": [
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#3b82f6",
+          "#93c5fd",
+          "#dbeafe",
+          "#eff6ff"
+        ]
       }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Sheet Name",
-        "purpose": "Title-block sheet name, uppercase; 23px under 700px."
+      "bench-job": {
+        "displayName": "Bench job",
+        "purpose": "The job on the bench iPad, 800."
+      },
+      "bench-request": {
+        "displayName": "Bench request",
+        "purpose": "The request figure on bench screens."
+      },
+      "bench-stat": {
+        "displayName": "Bench stat",
+        "purpose": "Stat values on bench screens."
+      },
+      "figure-hero": {
+        "displayName": "Result figure",
+        "purpose": "The Plan page's result number."
+      },
+      "figure-capacity": {
+        "displayName": "Capacity figure",
+        "purpose": "The Plan page's capacity number."
+      },
+      "bench-title": {
+        "displayName": "Bench title",
+        "purpose": "Bench name, white in a bench-colour tile."
       },
       "headline": {
-        "displayName": "Title-block Value",
-        "purpose": "Title-block figures and connection state; dialog titles uppercase."
+        "displayName": "Headline",
+        "purpose": "Dialog titles, order cards, bench request buttons."
       },
       "title": {
-        "displayName": "Sheet Heading",
-        "purpose": "Uppercase sheet headings ruled off beneath."
+        "displayName": "Title",
+        "purpose": "App name in the header and board column heads."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Names, batch and request text; fields stay 16px."
+        "purpose": "Page text, tabular figures."
       },
-      "button": {
-        "displayName": "Button",
-        "purpose": "Every button label, sentence case."
+      "body-lg": {
+        "displayName": "Body large",
+        "purpose": "Every field and message; 16px stops iOS zoom."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Buttons and tabs."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Table headers, figure labels, status tags (0.05-0.07em), uppercase."
-      },
-      "label-small": {
-        "displayName": "Title-block Label",
-        "purpose": "Small pale-blue cell labels in the title block, uppercase."
+        "purpose": "Header labels and tags."
       }
     },
     "shadows": [
       {
-        "name": "dialog-float",
-        "value": "0 24px 48px -24px rgba(15, 39, 71, 0.55)",
+        "name": "sheet-lift",
+        "value": "0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 20px -12px rgba(15, 23, 42, 0.18)",
+        "purpose": "--shadow: a raised sheet."
+      },
+      {
+        "name": "dialog",
+        "value": "0 1px 2px rgba(15, 23, 42, 0.06), 0 24px 48px -20px rgba(15, 23, 42, 0.35)",
         "purpose": "Floor dialogs."
       },
       {
-        "name": "pin-float",
-        "value": "0 30px 60px -30px rgba(0, 0, 0, 0.6)",
-        "purpose": "PIN box over the print-blue ground."
-      },
-      {
-        "name": "drag-ghost",
-        "value": "0 8px 24px rgba(15, 39, 71, 0.23)",
-        "purpose": "Crew chip in mid-drag."
-      },
-      {
-        "name": "popover",
-        "value": "0 18px 40px rgba(15, 39, 71, 0.25)",
-        "purpose": "Toasts and alerts; tooltips use 0 8px 20px rgba(15, 39, 71, 0.2)."
+        "name": "segment-selected",
+        "value": "0 1px 2px rgba(15, 23, 42, 0.1)",
+        "purpose": "The selected Lists tab."
       },
       {
         "name": "hover-ring",
-        "value": "0 0 0 3px #dde9f7",
-        "purpose": "Hover on clickable status notes."
+        "value": "0 0 0 3px #eef2ff",
+        "purpose": "Clickable status notes on hover."
       }
     ],
     "motion": [
       {
-        "name": "state-change",
+        "name": "state",
         "value": "0.12s ease",
-        "purpose": "Background, border and colour changes on buttons, notes and drop zones."
+        "purpose": "Background, border and colour changes on controls."
       },
       {
         "name": "help-pulse",
         "value": "1.6s ease-in-out infinite",
-        "purpose": "Open help requests pulse amber; off under prefers-reduced-motion."
+        "purpose": "An open help request; off under prefers-reduced-motion."
       }
     ],
     "breakpoints": [
       {
-        "name": "phone",
-        "value": "700px"
-      },
-      {
-        "name": "tablet",
+        "name": "stack",
         "value": "900px"
       },
       {
-        "name": "desk",
-        "value": "1150px"
+        "name": "compact",
+        "value": "700px"
       }
     ],
-    "background": {
-      "name": "blueprint-grid",
-      "value": "16px minor and 80px major lines, rgba(23, 63, 110, 0.055) and rgba(23, 63, 110, 0.12), fixed",
-      "purpose": "Page ground on every screen; detector rule codex-grid-background ignored on purpose."
+    "planPicture": {
+      "caseException": "Activity heads, block heads and notes headings are uppercase (tracked 0.03–0.08em); all else sentence case.",
+      "strokes": {
+        "sub": "#7c3aed",
+        "assembly": "#dc2626",
+        "testing": "#2563eb",
+        "hardware": "#16a34a",
+        "packbuild": "#db2777",
+        "packing": "#d97706",
+        "custom": "#64748b",
+        "unfilled": "#94a3b8"
+      },
+      "note": "Plain hex values, not color-mix(), so the downloaded picture renders."
     }
   },
   "components": [
@@ -309,138 +359,142 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Solid cyanotype action: Release plan, Resolved, Received.",
+      "description": "Indigo action button, 10px corners, 40px tall.",
       "html": "<button class=\"ds-btn-primary\">Release plan</button>",
-      "css": ".ds-btn-primary { font-family: var(--font, 'Barlow', sans-serif); font-size: 15px; font-weight: 600; line-height: 1.2; padding: 10px 16px; min-height: 40px; border-radius: 8px; border: 1px solid #0f2f55; background: #173f6e; color: #f4f8fc; cursor: pointer; transition: background-color 0.12s ease; } .ds-btn-primary:hover { background: #1f4f88; } .ds-btn-primary:focus-visible { outline: 2px solid #1d5fae; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }"
+      "css": ".ds-btn-primary{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:14px;font-weight:700;line-height:1.2;padding:10px 16px;min-height:40px;border-radius:10px;border:1px solid #4f46e5;background:#4f46e5;color:#ffffff;cursor:pointer;transition:background-color .12s ease,border-color .12s ease}.ds-btn-primary:hover{background:#4338ca;border-color:#4338ca}.ds-btn-primary:focus-visible{outline:2px solid #4f46e5;outline-offset:2px}"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "White outlined action: Save draft, + Note.",
+      "description": "White button with a strong hairline.",
       "html": "<button class=\"ds-btn-secondary\">Save draft</button>",
-      "css": ".ds-btn-secondary { font-family: var(--font, 'Barlow', sans-serif); font-size: 15px; font-weight: 600; line-height: 1.2; padding: 10px 16px; min-height: 40px; border-radius: 8px; border: 1px solid #8ea4bf; background: #ffffff; color: #0f2747; cursor: pointer; transition: background-color 0.12s ease, border-color 0.12s ease; } .ds-btn-secondary:hover { background: #eef3f9; border-color: #2c4a6e; } .ds-btn-secondary:focus-visible { outline: 2px solid #1d5fae; outline-offset: 2px; }"
+      "css": ".ds-btn-secondary{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:14px;font-weight:700;padding:10px 16px;min-height:40px;border-radius:10px;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;cursor:pointer;transition:background-color .12s ease,border-color .12s ease}.ds-btn-secondary:hover{background:#f8fafc;border-color:#94a3b8}.ds-btn-secondary:focus-visible{outline:2px solid #4f46e5;outline-offset:2px}"
     },
     {
       "name": "Field",
       "kind": "input",
-      "refersTo": "input",
-      "description": "White field, strong-rule outline, drafting-blue focus.",
-      "html": "<label class=\"ds-field\">Quantity<input class=\"ds-input\" value=\"36\"></label>",
-      "css": ".ds-field { display: block; color: #2c4a6e; font-family: var(--font-label, 'Barlow Condensed', sans-serif); font-weight: 600; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; } .ds-input { display: block; width: 100%; margin-top: 6px; padding: 12px; font-family: 'Barlow', sans-serif; font-size: 16px; color: #0f2747; background: #ffffff; border: 1px solid #8ea4bf; border-radius: 8px; text-transform: none; letter-spacing: 0; } .ds-input:focus { border-color: #1d5fae; outline: 2px solid #dde9f7; outline-offset: 0; }"
+      "refersTo": "field",
+      "description": "16px field with an indigo focus ring.",
+      "html": "<label class=\"ds-label\">Target<input class=\"ds-field\" value=\"36\"></label>",
+      "css": ".ds-label{display:block;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;font-size:15px;color:#334155}.ds-field{display:block;width:100%;margin-top:6px;padding:12px;font:inherit;font-weight:400;font-size:16px;color:#0f172a;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px}.ds-field:focus{border-color:#4f46e5;outline:3px solid #eef2ff;outline-offset:0}"
     },
     {
-      "name": "Title Block",
+      "name": "Header bar",
       "kind": "nav",
-      "refersTo": "title-block",
-      "description": "Signature header: sheet name and labelled data cells divided by white rules.",
-      "html": "<header class=\"ds-tb\"><div class=\"ds-tb-name\">FLOOR BOARD</div><div class=\"ds-tb-cell\"><span class=\"ds-tb-label\">Target</span><span class=\"ds-tb-value\">36</span></div><div class=\"ds-tb-cell\"><span class=\"ds-tb-label\">Packed</span><span class=\"ds-tb-value\">30 <small>1 of 1 batch</small></span></div><div class=\"ds-tb-actions\"><button class=\"ds-tb-btn\">Summary</button></div></header>",
-      "css": ".ds-tb { display: flex; flex-wrap: wrap; align-items: stretch; color: #f4f8fc; background-color: #173f6e; background-image: linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px); background-size: 16px 16px; border-bottom: 3px solid #0f2f55; } .ds-tb-name { display: flex; align-items: center; padding: 10px 22px 10px 20px; border-right: 1px solid rgba(255,255,255,0.22); font-family: var(--font-label, 'Barlow Condensed', sans-serif); font-size: 26px; font-weight: 600; letter-spacing: 0.05em; } .ds-tb-cell { display: flex; flex-direction: column; justify-content: center; gap: 1px; padding: 8px 18px; border-right: 1px solid rgba(255,255,255,0.22); } .ds-tb-label { font-family: var(--font-label, 'Barlow Condensed', sans-serif); font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #bdd0e6; } .ds-tb-value { font-family: var(--font-label, 'Barlow Condensed', sans-serif); font-size: 22px; font-weight: 600; letter-spacing: 0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; } .ds-tb-value small { font-size: 15px; font-weight: 500; color: #bdd0e6; } .ds-tb-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; padding: 10px 16px; } .ds-tb-btn { font-family: 'Barlow', sans-serif; font-size: 15px; font-weight: 600; padding: 10px 16px; min-height: 40px; border-radius: 8px; background: transparent; color: #f4f8fc; border: 1px solid rgba(255,255,255,0.38); cursor: pointer; } .ds-tb-btn:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.6); } .ds-tb-btn:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }"
+      "refersTo": "header-bar",
+      "description": "White sticky bar: app name with logo tile, labelled cells, actions right.",
+      "html": "<header class=\"ds-top\"><div class=\"ds-brand\"><span class=\"ds-logo\"></span>Production Planner</div><div class=\"ds-cell\"><span class=\"ds-l\">Date</span><span class=\"ds-v\">Fri 11 Dec</span></div><div class=\"ds-cell\"><span class=\"ds-l\">Connection</span><span class=\"ds-live\">Live</span></div><div class=\"ds-act\"><a class=\"ds-link\" href=\"#\">Board</a></div></header>",
+      "css": ".ds-top{display:flex;align-items:stretch;padding:0 8px;background:#ffffff;border-bottom:1px solid #e2e8f0;color:#0f172a;font-family:'Plus Jakarta Sans',system-ui,sans-serif}.ds-brand{display:flex;align-items:center;gap:10px;padding:10px 18px 10px 10px;font-size:18px;font-weight:800;letter-spacing:-.01em}.ds-logo{width:30px;height:30px;border-radius:9px;background:#4f46e5}.ds-cell{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:6px 14px;border-left:1px solid #e2e8f0}.ds-l{font-size:12px;font-weight:600;color:#64748b}.ds-v{font-size:16px;font-weight:800}.ds-live{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;padding:3px 10px 3px 9px;border-radius:999px;background:#dcfce7;color:#166534;font-size:13px;font-weight:700}.ds-live::before{content:'';width:8px;height:8px;border-radius:50%;background:#16a34a}.ds-act{margin-left:auto;display:flex;align-items:center;padding:8px}.ds-link{min-height:36px;padding:8px 10px;border-radius:10px;color:#334155;font-size:14px;font-weight:700;text-decoration:none}.ds-link:hover{background:#f1f5f9;color:#0f172a}.ds-link:focus-visible{outline:2px solid #4f46e5;outline-offset:2px}"
     },
     {
-      "name": "Status Tag",
+      "name": "Status tag",
       "kind": "chip",
       "refersTo": "tag",
-      "description": "State as a word in condensed capitals inside a 1px rule of its colour.",
-      "html": "<span class=\"ds-tag\">Waiting</span> <span class=\"ds-tag ds-tag-hit\">Hit target · 30</span> <span class=\"ds-tag ds-tag-short\">Did 30 of 36</span> <span class=\"ds-tag ds-tag-amber\">Reported</span>",
-      "css": ".ds-tag { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 8px; border: 1px solid #8ea4bf; color: #4f6785; font-family: var(--font-label, 'Barlow Condensed', sans-serif); font-size: 14px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; } .ds-tag-hit { color: #1b7643; border-color: #1b7643; background: #dcefe2; } .ds-tag-short { color: #b9381a; border-color: #b9381a; background: #f8e0d8; } .ds-tag-amber { color: #93570a; border-color: #93570a; background: #f6e7c9; }"
+      "description": "A word in a pill; colour never alone.",
+      "html": "<span class=\"ds-tag ds-ok\">Hit target</span> <span class=\"ds-tag ds-short\">Short</span>",
+      "css": ".ds-tag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;border:1px solid currentColor;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:12px;font-weight:700;white-space:nowrap}.ds-ok{color:#15803d;background:#dcfce7}.ds-short{color:#b91c1c;background:#fee2e2}"
     },
     {
-      "name": "Sheet with Figure Strip",
+      "name": "Crew badge",
+      "kind": "custom",
+      "refersTo": "crew-avatar",
+      "description": "Initials tinted in the bench colour.",
+      "html": "<span class=\"ds-crew\" style=\"--k:#2563eb\">FJ</span> <span class=\"ds-crew\" style=\"--k:#dc2626\">MH</span>",
+      "css": ".ds-crew{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:14px;font-weight:700;color:var(--k);background:color-mix(in srgb,var(--k) 9%,#ffffff);border:1px solid var(--k)}"
+    },
+    {
+      "name": "Board column",
       "kind": "card",
-      "refersTo": "sheet",
-      "description": "Near-white sheet; figures ruled by 1px gaps over the rule colour.",
-      "html": "<section class=\"ds-sheet\"><h2 class=\"ds-sheet-h\">Day summary</h2><div class=\"ds-figures\"><div class=\"ds-fig\"><div class=\"ds-fig-l\">Day target</div><div class=\"ds-fig-v\">36</div></div><div class=\"ds-fig\"><div class=\"ds-fig-l\">Packed</div><div class=\"ds-fig-v\">30</div></div></div></section>",
-      "css": ".ds-sheet { background: #f9fbfd; border: 1px solid #8ea4bf; border-radius: 8px; padding: 16px; color: #0f2747; } .ds-sheet-h { margin: 0 0 12px; padding-bottom: 9px; border-bottom: 1px solid #c5d2e1; font-family: var(--font-label, 'Barlow Condensed', sans-serif); font-size: 19px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; } .ds-figures { display: flex; gap: 1px; background: #c5d2e1; border: 1px solid #8ea4bf; border-radius: 8px; overflow: hidden; } .ds-fig { flex: 1 1 150px; padding: 12px 16px; background: #f9fbfd; } .ds-fig-l { font-family: var(--font-label, 'Barlow Condensed', sans-serif); font-size: 14px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: #4f6785; } .ds-fig-v { font-family: var(--font-label, 'Barlow Condensed', sans-serif); font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }"
+      "refersTo": "board-column",
+      "description": "White 16px column with a bench dot and status notes.",
+      "html": "<section class=\"ds-col\"><h2 class=\"ds-col-h\">Testing</h2><div class=\"ds-note ds-prog\"><b>36 Gen4</b><span class=\"ds-st\">In progress</span></div><div class=\"ds-note\"><b>12 Tap</b><span class=\"ds-st\">Waiting</span></div></section>",
+      "css": ".ds-col{--dot:#2563eb;width:240px;display:flex;flex-direction:column;gap:8px;padding:12px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#0f172a}.ds-col-h{display:flex;align-items:center;gap:8px;margin:0;font-size:18px;font-weight:800}.ds-col-h::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--dot)}.ds-note{padding:10px 12px;border-radius:10px;background:#f1f5f9;border:1px solid #cbd5e1;font-size:14px;cursor:pointer}.ds-note:hover{box-shadow:0 0 0 3px #eef2ff}.ds-note b{display:block;font-size:15px}.ds-st{display:inline-flex;margin-top:8px;padding:2px 8px;border:1px solid #cbd5e1;border-radius:10px;font-weight:700;color:#475569}.ds-prog{background:#ffffff;border-color:#4f46e5}.ds-prog .ds-st{color:#4f46e5;border-color:#4f46e5;background:#eef2ff}"
     },
     {
-      "name": "Batch Status Note",
+      "name": "Lists segmented control",
+      "kind": "nav",
+      "refersTo": "segmented-tray",
+      "description": "Slate tray of equal segments; selected is white.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab\" aria-selected=\"true\">Staff</button><button class=\"ds-tab\">Timings</button><button class=\"ds-tab\">Configurations</button></div>",
+      "css": ".ds-tabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:#eef2f6;font-family:'Plus Jakarta Sans',system-ui,sans-serif}.ds-tab{flex:1 1 auto;min-height:40px;padding:8px 12px;border:0;border-radius:9px;background:transparent;color:#475569;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.ds-tab:hover{background:rgba(255,255,255,.6);color:#0f172a}.ds-tab[aria-selected=true]{background:#ffffff;color:#0f172a;box-shadow:0 1px 2px rgba(15,23,42,.1)}.ds-tab:focus-visible{outline:2px solid #4f46e5;outline-offset:2px}"
+    },
+    {
+      "name": "Skill dots",
       "kind": "custom",
-      "refersTo": "status-note",
-      "description": "The kanban sticky note on the floor board; bordered by confirmed exception.",
-      "html": "<div class=\"ds-note ds-note-short\" tabindex=\"0\"><b>Portland · Gen4</b><span class=\"ds-note-sub\">Blue · 36 planned</span><span class=\"ds-note-status\">Did 30 of 36</span></div>",
-      "css": ".ds-note { display: block; width: 180px; padding: 10px 12px; border-radius: 8px; background: #ffffff; color: #0f2747; border: 1px solid #8ea4bf; font-family: 'Barlow', sans-serif; font-size: 14px; line-height: 1.35; cursor: pointer; transition: box-shadow 0.12s ease; } .ds-note b { display: block; font-size: 15px; font-weight: 600; } .ds-note-sub { display: block; font-size: 13px; color: #4f6785; margin-top: 2px; } .ds-note-sub::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; border-radius: 1px; background: #2a4bd7; box-shadow: inset 0 0 0 1px rgba(15,39,71,0.3); } .ds-note-status { display: inline-flex; margin-top: 8px; padding: 2px 8px; border: 1px solid #8ea4bf; border-radius: 8px; font-family: var(--font-label, 'Barlow Condensed', sans-serif); font-weight: 600; font-size: 14px; letter-spacing: 0.05em; text-transform: uppercase; color: #4f6785; } .ds-note-short { border-color: #b9381a; } .ds-note-short .ds-note-status { color: #b9381a; border-color: #b9381a; background: #f8e0d8; } .ds-note:hover { box-shadow: 0 0 0 3px #dde9f7; } .ds-note:focus-visible { outline: 2px solid #1d5fae; outline-offset: 2px; }"
+      "refersTo": "skill-dot",
+      "description": "0–3 dots filled in the bench colour.",
+      "html": "<span class=\"ds-dots\" style=\"--skill:#7c3aed\"><button class=\"ds-dot on\"></button><button class=\"ds-dot on\"></button><button class=\"ds-dot\"></button></span>",
+      "css": ".ds-dots{display:inline-flex;gap:5px}.ds-dot{width:24px;height:24px;padding:0;border-radius:50%;border:2px solid #cbd5e1;background:transparent;cursor:pointer}.ds-dot:hover{border-color:var(--skill)}.ds-dot.on{background:var(--skill);border-color:var(--skill)}.ds-dot:focus-visible{outline:2px solid #4f46e5;outline-offset:2px}"
     },
     {
-      "name": "Pinned Note",
-      "kind": "custom",
-      "refersTo": "pinned-note",
-      "description": "Markup-yellow note pinned to a bench or to everyone.",
-      "html": "<div class=\"ds-pinned\"><div class=\"ds-pinned-text\">Pallet split: 18 + 18</div><div class=\"ds-pinned-meta\"><span>Management · 07:10</span><button class=\"ds-link\">Remove</button></div></div>",
-      "css": ".ds-pinned { padding: 10px 12px; border-radius: 8px; background: #fbf2cf; border: 1px solid #d4ad45; color: #4a3405; font-family: 'Barlow', sans-serif; font-size: 14px; line-height: 1.4; } .ds-pinned-text { font-weight: 600; white-space: pre-line; } .ds-pinned-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 12px; color: #6b4d0b; } .ds-link { background: none; border: none; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: 2px; font-weight: 600; font-size: 12px; cursor: pointer; } .ds-link:hover { color: #0f2747; }"
-    },
-    {
-      "name": "Crew Chip",
-      "kind": "chip",
-      "refersTo": "crew-chip",
-      "description": "Draggable person chip; bordered as a drag handle by confirmed exception.",
-      "html": "<span class=\"ds-chip\">Ethan</span> <span class=\"ds-chip ds-chip-selected\">Jashan</span> <span class=\"ds-badge\">EM</span>",
-      "css": ".ds-chip { display: inline-flex; align-items: center; padding: 10px 14px; border-radius: 8px; background: #f9fbfd; border: 1px solid #8ea4bf; color: #0f2747; font-family: 'Barlow', sans-serif; font-weight: 600; font-size: 15px; cursor: grab; user-select: none; } .ds-chip:hover { border-color: #2c4a6e; } .ds-chip:focus-visible { outline: 2px solid #1d5fae; outline-offset: 2px; } .ds-chip-selected { background: #1d5fae; color: #ffffff; border-color: #1d5fae; } .ds-badge { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; color: #a86400; background: color-mix(in srgb, #a86400 9%, #ffffff); border: 1px solid #a86400; font-family: var(--font-label, 'Barlow Condensed', sans-serif); font-weight: 700; font-size: 14px; letter-spacing: 0.04em; }"
-    },
-    {
-      "name": "Request Row",
-      "kind": "custom",
-      "refersTo": "request-row",
-      "description": "Help, stock or faulty request with drawn icon, status word and action.",
-      "html": "<div class=\"ds-req-list\"><div class=\"ds-req\"><span class=\"ds-req-icon\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 2 20h20L12 3z\"/><path d=\"M12 10v4\"/><path d=\"M12 17h.01\"/></svg></span><span class=\"ds-req-body\"><b>No power on test · DCU-1042</b><span>Testing · 06:37 pm</span></span><span class=\"ds-req-status\">Reported</span><button class=\"ds-req-go\">Checking</button></div></div>",
-      "css": ".ds-req-list { border: 1px solid #8ea4bf; border-radius: 8px; background: #ffffff; overflow: hidden; } .ds-req { display: grid; grid-template-columns: 40px 1fr auto auto; align-items: center; gap: 12px; padding: 10px 12px; color: #0f2747; font-family: 'Barlow', sans-serif; } .ds-req + .ds-req { border-top: 1px solid #c5d2e1; } .ds-req-icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 8px; border: 1px solid currentColor; color: #b9381a; background: #f8e0d8; } .ds-req-body b { display: block; font-size: 16px; font-weight: 600; } .ds-req-body span { font-size: 13px; color: #4f6785; font-weight: 500; } .ds-req-status { padding: 3px 9px; border-radius: 8px; border: 1px solid currentColor; font-family: var(--font-label, 'Barlow Condensed', sans-serif); font-size: 14px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #93570a; background: #f6e7c9; } .ds-req-go { font-family: 'Barlow', sans-serif; font-size: 15px; font-weight: 600; padding: 10px 16px; min-height: 40px; border-radius: 8px; border: 1px solid #0f2f55; background: #173f6e; color: #f4f8fc; cursor: pointer; } .ds-req-go:hover { background: #1f4f88; } .ds-req-go:focus-visible { outline: 2px solid #1d5fae; outline-offset: 2px; }"
+      "name": "Dialog",
+      "kind": "card",
+      "refersTo": "dialog",
+      "description": "White 16px sheet, 22px padding, over the slate scrim.",
+      "html": "<div class=\"ds-dlg\"><h3>Stock request</h3><label class=\"ds-dl\">Part<input class=\"ds-di\"></label><div class=\"ds-da\"><button class=\"ds-b2\">Cancel</button><button class=\"ds-b1\">Send</button></div></div>",
+      "css": ".ds-dlg{width:min(480px,100%);padding:22px;background:#ffffff;color:#0f172a;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 1px 2px rgba(15,23,42,.06),0 24px 48px -20px rgba(15,23,42,.35);font-family:'Plus Jakarta Sans',system-ui,sans-serif}.ds-dlg h3{margin:0 0 8px;font-size:22px;font-weight:800}.ds-dl{display:block;margin:0 0 12px;color:#334155;font-weight:700;font-size:15px}.ds-di{display:block;width:100%;margin-top:6px;padding:12px;font:inherit;font-size:16px;border:1px solid #cbd5e1;border-radius:10px}.ds-di:focus{border-color:#4f46e5;outline:3px solid #eef2ff}.ds-da{display:flex;justify-content:flex-end;gap:8px}.ds-b1,.ds-b2{min-height:40px;padding:10px 16px;border-radius:10px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.ds-b1{background:#4f46e5;border:1px solid #4f46e5;color:#fff}.ds-b1:hover{background:#4338ca}.ds-b2{background:#fff;border:1px solid #cbd5e1;color:#0f172a}.ds-b2:hover{background:#f8fafc}"
     }
   ],
   "narrative": {
-    "northStar": "The Day's Drawing Set",
-    "overview": "Every screen is an engineering drawing sheet for today's production. Pale drafting paper with a two-weight blue grid sits behind everything; work lives on near-white sheets ruled in blue-grey; a cyanotype title block runs across the top of every page carrying the sheet name and the live plan figures in labelled cells. The ink is deep Prussian blue, and the only loud colour is a redline orange-red for faults and shortfalls.\n\nThe system is dense and precise at the desk (Management, Summary, History) and glanceable at arm's length on bench iPads under bright factory light. It is professional and plain: standard web controls, condensed capitals for labels and figures, tabular numerals everywhere. It deliberately refuses the dark-slate, rounded-card, neon-accent dashboard look, and it never gamifies: no cartoon characters, stars, playful names or toy colours.\n\nThe screen speaks only in titles, labels and numbers. There is no instructional or helper text; the drawing itself explains the work.",
+    "northStar": "The Planning Timeline",
+    "overview": "The day is laid out as a planning timeline: calm white sheets on a cool slate-white page, where the bench colours carry the work. Everything else stays quiet. Slate ink, light 1px rules and soft rounded corners hold the structure. One indigo accent marks actions, selection and focus. The pastel bench colours, taken from the team's own plan picture, tell you whose work a thing is at a glance. The user picked this look on 2026-12-10 (mockup #3 of 15, the Kanban/Gantt/Calendar timeline style). The direction was pinned by the user, so there was no concept roll. It replaces the old blueprint world of grid paper, condensed capitals and navy print colours, which is gone.\n\nThere are two densities. At the desk (Plan, Board, Summary, History, Lists, Setup) the screens are dense and precise, with tabular figures and compact controls. On the bench iPads they are glanceable at arm's length under bright light and used with gloves on, so type is very large and targets are big. Titles, labels and numbers carry the meaning. Nothing explains itself in prose.\n\nKeep it simple. This is a first working system, and more can be added later.",
     "keyCharacteristics": [
-      "Blueprint grid paper ground (16px minor, 80px major), fixed behind the page.",
-      "Cyanotype title block header with labelled data cells divided by thin white rules.",
-      "Near-white sheets with 1px blue-grey rules and 3px corners; flat, no resting shadows.",
-      "Sections divided by ruled lines, not by separate floating cards.",
-      "Barlow for text, Barlow Condensed capitals for labels and figures, tabular numerals.",
-      "Status always carried by words plus a coloured rule, never by colour alone."
+      "Cool slate-white page, white sheets, 1px light rules, 10px and 16px corners, pills for tags.",
+      "One typeface, Plus Jakarta Sans (400–800), in sentence case with tabular figures.",
+      "One indigo accent for action, selection and focus. Bench colours mark whose work it is.",
+      "Status is always a word, often in a pill, and never colour alone.",
+      "Bench iPads use very large type and touch targets of 52–72px.",
+      "The plan picture keeps the team's paper format, including its capitals."
     ],
     "rules": [
       {
-        "name": "The State-Only Colour Rule",
-        "body": "Red, amber and green mark state and nothing else. They never decorate a heading, a section or a button at rest.",
+        "name": "The One Accent Rule",
+        "body": "Indigo means \"act here\" or \"this is selected\". Nothing decorative is indigo.",
         "section": "colors"
       },
       {
-        "name": "The Words-First Status Rule",
-        "body": "Every status is a word in condensed capitals inside a 1px rule of its colour (Waiting, Hit target, Did 30 of 36, Sent, Responding, Reported). Colour reinforces; it never carries meaning alone. The connection light sits next to the word \"Live\" or \"Offline\"; crew badges carry initials.",
+        "name": "The Bench Owns Its Colour Rule",
+        "body": "Each bench colour belongs to its bench and nothing else. A new surface uses the token, never a lookalike hue.",
         "section": "colors"
       },
       {
-        "name": "The Lettering Rule",
-        "body": "Labels, headers, tags and figures are condensed capitals; names, batch text and button labels are plain Barlow in sentence case. Never set a running sentence in capitals.",
+        "name": "The Word First Rule",
+        "body": "Status is never shown by colour alone. It is always a word (\"Live\", \"Hit target\", \"Short\", \"Waiting\"), often in a pill, and sometimes backed by a dashed or solid border.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Face Rule",
+        "body": "Plus Jakarta Sans is the only typeface. Hierarchy comes from size and weight (400–800), never from a second family.",
         "section": "typography"
       },
       {
-        "name": "The Tabular Rule",
-        "body": "Numbers are always tabular so targets, counts and times align in columns and title-block cells.",
+        "name": "The Sentence Case Rule",
+        "body": "Use sentence case everywhere. The only exception is the plan picture (see Components).",
         "section": "typography"
       },
       {
         "name": "The Flat Sheet Rule",
-        "body": "Nothing on the paper casts a shadow at rest. If it is part of the drawing, it is outlined; only transient things float.",
+        "body": "Sheets sit flat on a hairline. A shadow means the thing has lifted off the page.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** keep the blueprint grid on the page ground (16px minor, 80px major). The user asked for it; the detector rule codex-grid-background is ignored on purpose in `.impeccable/config.json`.",
-      "**Do** open every page with the cyanotype title block, its labelled cells carrying real plan data.",
-      "**Do** divide regions inside a sheet with 1px rules or 1px gaps over the rule colour, not with nested cards.",
-      "**Do** set every status as a word in condensed capitals inside a 1px rule of its state colour.",
-      "**Do** use 3px corners and 1px borders everywhere; keep buttons at least 40px tall and fields at 16px type.",
-      "**Do** draw icons as inline SVG in the text colour.",
-      "**Do** keep numerals tabular."
+      "**Do** take every colour from the blueprint.css tokens, and use bench tokens only for their own bench.",
+      "**Do** use Plus Jakarta Sans at 400–800, in sentence case, with tabular figures.",
+      "**Do** use 10px corners for controls, 16px for sheets, and pills for tags.",
+      "**Do** show every status as a word. Colour only supports it.",
+      "**Do** give bench iPad targets at least 52px, and 72px for request buttons.",
+      "**Do** keep the plan picture's capitals on its activity heads, block heads and notes, and only there.",
+      "**Do** keep it simple. Add to the system only when a real screen needs it."
     ],
     "donts": [
-      "**Don't** add instructional or helper text: titles, labels and numbers only.",
-      "**Don't** show status by colour alone; pair every colour with a word, initials or a code.",
-      "**Don't** put shadows on resting sheets, notes, chips or rows; only dialogs, popovers and drag ghosts float.",
-      "**Don't** add bordered cards inside sheets. The only confirmed exceptions are batch status notes on the floor board and draggable crew chips.",
-      "**Don't** use red, amber or green for decoration; they mark state only.",
-      "**Don't** gamify: no cartoon characters, stars, playful names or toy colours.",
-      "**Don't** drift toward the dark-slate, rounded-card, neon-accent dashboard look."
+      "**Don't** change the app's names, labels or wording in a restyle.",
+      "**Don't** add instructional or helper text. Use titles, labels and numbers only.",
+      "**Don't** use one-sided thick borders (side stripes) as accents.",
+      "**Don't** show status by colour alone.",
+      "**Don't** bring back the blueprint look: grid-paper backgrounds, condensed capitals or navy print colours.",
+      "**Don't** add a second typeface or set UI text in capitals outside the plan picture."
     ]
   }
 }

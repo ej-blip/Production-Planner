@@ -422,7 +422,7 @@ export function textOn(hex) {
     return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   };
   const luminance = 0.2126 * channel(16) + 0.7152 * channel(8) + 0.0722 * channel(0);
-  return luminance > 0.36 ? "#0f2747" : "#ffffff";
+  return luminance > 0.36 ? "#0f172a" : "#ffffff";
 }
 
 // ---------------------------------------------------------------------
