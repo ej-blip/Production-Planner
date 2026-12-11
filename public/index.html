@@ -11,6 +11,7 @@
   <link rel="apple-touch-icon" href="icons/planner.png" />
   <link rel="stylesheet" href="css/blueprint.css" />
   <link rel="stylesheet" href="css/floor.css" />
+  <link rel="stylesheet" href="css/pallets.css" />
   <link rel="icon" type="image/png" href="icons/planner.png" />
   <!-- Phase 4: flexible three-phase workflow planner linked to capacity -->
 
@@ -1438,6 +1439,22 @@
     </div>
 
     <!-- ==========================================================
+         PACKAGING SPLITS: the pallet split documents (EFD numbers on
+         each pallet) for the Packing bench, kept as a record, with the
+         leftover pallets still to top up. (js/pallet-plan.js)
+         ========================================================== -->
+    <div class="card" id="palletSplitsCard" data-step="mix">
+      <div class="orders-head">
+        <h2 class="section-title">Packaging splits</h2>
+        <button type="button" id="palletSplitUpload">Upload pallet split</button>
+        <input type="file" id="palletSplitFile" accept=".xlsx,.csv" hidden />
+      </div>
+      <p class="ps-error" id="palletSplitError" role="alert"></p>
+      <div class="ps-draft hidden" id="palletSplitDraft"></div>
+      <div id="palletSplitRecords"><span class="empty">Loading…</span></div>
+    </div>
+
+    <!-- ==========================================================
          PHASE 1A: SINGLE BUILD / MIXED WORK DAY
          ========================================================== -->
     <div class="work-mode-bar" data-step="mix" aria-label="Work day setup">
@@ -1683,6 +1700,7 @@
   <!-- External dependency: html2canvas for JPEG workflow export. -->
   <!-- Firebase: management PIN, staff, colours, who's in and daily plans. -->
   <script type="module" src="js/planner-data.js"></script>
+  <script type="module" src="js/pallet-plan.js"></script>
   <script src="js/drag-board.js"></script>
   <script src="js/skills.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -1825,6 +1843,8 @@
       if (data && currentPlanState.status !== "error") {
         wireAlerts();
         wireOrders();
+        window.plannerUnlocked = true;
+        window.dispatchEvent(new Event("planner-unlocked"));
         wireJobs();
         wireCustomJobs();
         watchReferenceData(data);

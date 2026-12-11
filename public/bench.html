@@ -14,6 +14,7 @@
   <link rel="icon" type="image/png" href="icons/bench.png" />
   <link rel="stylesheet" href="css/blueprint.css" />
   <link rel="stylesheet" href="css/floor.css" />
+  <link rel="stylesheet" href="css/pallets.css" />
   <style>
 
     main { max-width: 1400px; margin: 0 auto; padding: 18px 20px 40px; }
@@ -433,6 +434,9 @@
       <div class="next-plan hidden" id="nextPlan"></div>
     </section>
 
+    <!-- Packing bench: the open packaging splits, pallet by pallet. -->
+    <section class="bench-card pallet-card hidden" id="palletCard" aria-label="Pallets"></section>
+
     <div id="planArea" class="hidden">
       <div class="bench-top">
         <div class="block-tabs" id="blockTabs" role="tablist" aria-label="Block"></div>
@@ -521,6 +525,7 @@
       serverTimestamp, query, orderBy, limit, where
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import { db, ensureAccess, lockScreen, friendlyError } from "./js/session.js";
+    import { startPalletCard } from "./js/pallet-bench.js";
     import {
       floorBatches, onRoute, batchTitle, progressOf, expectedUnits, statusText, statusNoteHtml, pinnedNoteHtml,
       watchFloor, setBatchStatus, askUnitsDone, askNote, addNote, editNote, removeNote, showPhoto,
@@ -2132,6 +2137,7 @@
         wrongRoleMessage: "That PIN isn't right."
       });
       watchLists(() => render());
+      if (benchKey === "packing") startPalletCard($("palletCard"), { actor: bench.label });
 
       try {
         await loadReference();

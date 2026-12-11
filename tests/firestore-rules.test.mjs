@@ -25,8 +25,10 @@ import {
 import {
   Timestamp,
   addDoc,
+  FieldPath,
   collection,
   deleteDoc,
+  deleteField,
   doc,
   getDoc,
   getDocs,
@@ -1075,5 +1077,94 @@ describe("Custom jobs", () => {
     for (const screen of [stranger, revoked, spoofed, nobody]) {
       await assertFails(getDocs(collection(screen(), "customJobs")));
     }
+  });
+});
+
+// ---------------------------------------------------------------------
+// What the Plan page (js/pallet-plan.js) saves for a packaging split.
+const packSplit = (fields = {}) => ({
+  customer: "Test Customer",
+  fileName: "Pallet split.xlsx",
+  po: "NA",
+  co: "NA",
+  gen4Qty: 2,
+  gen4Note: "Fusion Global",
+  tapQty: 1,
+  tapNote: "Fusion Global",
+  maxPallets: 2,
+  accessories: [{ name: "Regular Sensors", qty: 2 }],
+  pallets: [
+    { id: "P1", product: "gen4", efds: ["90001", "90002"] },
+    { id: "P2", product: "tap", efds: ["70001"] }
+  ],
+  packed: {},
+  palletsDone: {},
+  accDone: {},
+  createdDay: "2099-01-05",
+  createdAt: serverTimestamp(),
+  createdBy: "Management",
+  updatedAt: serverTimestamp(),
+  updatedBy: "Management",
+  ...fields
+});
+
+// What the Packing bench (js/pallet-bench.js) sends for one tick.
+const packTick = (db, field, value) => updateDoc(doc(db, "packSplits", "split-1"),
+  field, value, "updatedAt", serverTimestamp(), "updatedBy", "Packing");
+
+describe("Packaging splits", () => {
+  beforeEach(async () => {
+    await env.withSecurityRulesDisabled(async context => {
+      await setDoc(doc(context.firestore(), "packSplits", "split-1"), {
+        ...packSplit(),
+        packed: { "90001": "2099-01-04T09:00:00" },
+        createdAt: Timestamp.now(),
+        updatedAt: Timestamp.now()
+      });
+    });
+  });
+
+  it("management saves a split read from the pallet split document", async () => {
+    await assertSucceeds(setDoc(doc(management(), "packSplits", "new-split"), packSplit()));
+  });
+
+  it("a split needs a customer, pallets and nothing extra", async () => {
+    await assertFails(setDoc(doc(management(), "packSplits", "a"), packSplit({ customer: "" })));
+    await assertFails(setDoc(doc(management(), "packSplits", "b"), packSplit({ pallets: [] })));
+    await assertFails(setDoc(doc(management(), "packSplits", "c"), packSplit({ notes: "extra" })));
+    await assertFails(setDoc(doc(management(), "packSplits", "d"), packSplit({ gen4Qty: "twenty" })));
+  });
+
+  it("app screens can read splits; others can't", async () => {
+    await assertSucceeds(getDoc(doc(bench(), "packSplits", "split-1")));
+    await assertSucceeds(getDocs(collection(bench(), "packSplits")));
+    await assertSucceeds(getDoc(doc(management(), "packSplits", "split-1")));
+    for (const db of [stranger(), revoked(), spoofed(), nobody()]) {
+      await assertFails(getDoc(doc(db, "packSplits", "split-1")));
+    }
+  });
+
+  it("the bench ticks EFD numbers packed and can take a tick back", async () => {
+    await assertSucceeds(packTick(bench(), new FieldPath("packed", "90002"), "2099-01-05T10:00:00"));
+    await assertSucceeds(packTick(bench(), new FieldPath("packed", "90002"), deleteField()));
+  });
+
+  it("the bench marks pallets done and ticks accessories", async () => {
+    await assertSucceeds(packTick(bench(), new FieldPath("palletsDone", "P1"), "2099-01-05"));
+    await assertSucceeds(packTick(bench(), new FieldPath("palletsDone", "P1"), deleteField()));
+    await assertSucceeds(packTick(bench(), new FieldPath("accDone", "0"), "2099-01-05"));
+  });
+
+  it("the bench can't change the split itself", async () => {
+    await assertFails(packTick(bench(), "customer", "Someone else"));
+    await assertFails(packTick(bench(), "pallets", [{ id: "P1", product: "gen4", efds: ["1"] }]));
+    await assertFails(updateDoc(doc(bench(), "packSplits", "split-1"), { "packed.90002": "2099-01-05T10:00:00" }));
+  });
+
+  it("only management adds or deletes splits", async () => {
+    await assertFails(setDoc(doc(bench(), "packSplits", "bench-split"), packSplit({ createdBy: "Packing", updatedBy: "Packing" })));
+    await assertFails(deleteDoc(doc(bench(), "packSplits", "split-1")));
+    await assertFails(packTick(stranger(), new FieldPath("packed", "90002"), "2099-01-05T10:00:00"));
+    await assertSucceeds(deleteDoc(doc(management(), "packSplits", "split-1")));
   });
 });
