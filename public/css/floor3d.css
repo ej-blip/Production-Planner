@@ -1,0 +1,169 @@
+/* 3D floor plans (f3d-) and the Hardware Check floor card (fl-).
+   Uses the pallet card's tools, corners, chips and check pills from pallets.css. */
+
+/* ---------- 3D floor ---------------------------------------------------- */
+.f3d { position: relative; flex: none; overflow: hidden; border-radius: var(--radius-lg); background: #1e3a8a; color: #e0f2fe; font-family: var(--font); }
+.f3d-scene { position: absolute; transform-origin: 50% 50%; transform-style: preserve-3d; }
+.f3d-scene > div { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.f3d-grid {
+  border: 1px solid rgba(103, 232, 249, 0.45); border-radius: 6px; background-color: rgba(15, 23, 42, 0.16);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(103, 232, 249, 0.13) 0 1px, transparent 1px var(--step)),
+    repeating-linear-gradient(90deg, rgba(103, 232, 249, 0.13) 0 1px, transparent 1px var(--step));
+}
+.f3d-aisle { border: 2px dashed rgba(250, 204, 21, 0.55); border-radius: 4px; background: rgba(250, 204, 21, 0.05); transform: translateZ(1px); }
+.f3d-box { transform-style: preserve-3d; }
+.f3d-f { position: absolute; left: 0; top: 0; transform-origin: 0 0; border: 1px solid; }
+.f3d-slot { display: flex; align-items: center; justify-content: center; }
+.f3d-slot > span { border-radius: 3px; }
+.fl-dragging .f3d-slot:not(.filled) > span { border: 1px dashed rgba(165, 243, 252, 0.7); }
+.f3d-slot.over > span { border: 2px solid #fde047; background: rgba(250, 204, 21, 0.32); }
+.f3d-front {
+  position: absolute; transform: translate(-50%, -50%); pointer-events: none;
+  color: #67e8f9; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.f3d-title { position: absolute; left: 30px; top: 26px; display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
+.f3d-title b { font-size: 22px; font-weight: 800; line-height: 1.1; color: #ffffff; }
+.f3d-title span { font-size: 13px; font-weight: 700; color: #a5f3fc; }
+.f3d-over { position: absolute; inset: 0; pointer-events: none; }
+.f3d-over > button { pointer-events: auto; }
+
+/* A unit on a bench: its number and pallet. Tap to pack, drag to move. */
+.fl-hit {
+  position: absolute; transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 52px; height: 32px; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 8px;
+  background: transparent; color: #052e16; line-height: 1.05; font-variant-numeric: tabular-nums;
+  cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; transition: none;
+}
+.fl-hit b { font-size: 11px; font-weight: 800; }
+.fl-hit small { font-size: 9px; font-weight: 800; opacity: 0.8; }
+.fl-hit.c-verizon { color: #450a0a; }
+.fl-hit.c-other { color: #0f172a; }
+.fl-hit.dim { color: rgba(220, 252, 231, 0.45); }
+.fl-hit:hover, .fl-hit:focus-visible { background: transparent; outline: 2px solid #ffffff; outline-offset: -2px; }
+.fl-hit.fl-lift { opacity: 0.35; }
+
+/* An EFD number on a pallet: tap to pack or take it off. */
+.fl-num {
+  position: absolute; transform: translate(-50%, -50%);
+  min-width: 44px; height: 18px; min-height: 0; margin: 0; padding: 0 3px; border: 0; border-radius: 5px;
+  background: transparent; color: #a5f3fc; font-size: 10px; font-weight: 800; line-height: 18px;
+  font-variant-numeric: tabular-nums; -webkit-tap-highlight-color: transparent; transition: none;
+}
+.fl-num.on { color: #052e16; }
+.fl-num.on.c-verizon { color: #450a0a; }
+.fl-num.on.c-other { color: #0f172a; }
+.fl-num.dim { color: rgba(165, 243, 252, 0.4); }
+.fl-num.on.dim { color: rgba(220, 252, 231, 0.45); }
+.fl-num:hover, .fl-num:focus-visible { background: transparent; outline: 2px solid #ffffff; outline-offset: -1px; }
+
+/* Pallet name plate: tap to pick that pallet out. */
+.fl-ptag {
+  position: absolute; transform: translate(-50%, -100%);
+  display: flex; align-items: center; gap: 9px; min-height: 42px; margin: 0; padding: 5px 11px;
+  border-radius: 12px; border: 1px solid rgba(103, 232, 249, 0.7); background: rgba(23, 37, 84, 0.92);
+  color: #ffffff; white-space: nowrap; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.35); transition: none;
+}
+.fl-ptag.below { transform: translate(-50%, 0); }
+.fl-ptag > b { font-size: 19px; font-weight: 800; line-height: 1; }
+.fl-ptag > span { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; }
+.fl-ptag > span > span { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.fl-ptag small { font-size: 10px; font-weight: 700; color: #a5f3fc; font-variant-numeric: tabular-nums; }
+.fl-ptag:hover { background: rgba(30, 58, 138, 0.96); border-color: #ffffff; }
+.fl-ptag.on { background: #ffffff; border-color: #ffffff; color: #1e3a8a; }
+.fl-ptag.on small { color: #1d4ed8; }
+
+/* ---------- Hardware Check floor card ------------------------------------ */
+.floor-card { margin-bottom: 18px; }
+.fl-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.fl-head h2 { margin: 0; }
+.fl-head .pk-split-name { font-size: 15px; font-weight: 700; color: var(--muted); }
+.fl-figs { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.fl-figs span { display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 12px; border-radius: 10px; background: var(--inset); font-size: 13px; font-weight: 600; color: var(--muted); }
+.fl-figs b { font-size: 18px; font-weight: 800; color: var(--ink); }
+.fl-figs b small { font-size: 13px; font-weight: 700; color: var(--muted); }
+.fl-view { position: relative; margin-top: 12px; }
+.fl-tools { top: 22px; right: 46px; align-items: center; }
+.fl-tools .fl-undo {
+  min-height: 46px; margin: 0; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.12); color: #e0f2fe; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums;
+}
+.fl-tools .fl-undo:hover { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.35); }
+.fl-tools .pk-turn:disabled { opacity: 0.35; }
+.fl-tags { position: absolute; inset: 0; pointer-events: none; }
+.fl-tag {
+  position: absolute; transform: translate(-50%, -50%); pointer-events: auto;
+  display: inline-flex; align-items: center; gap: 5px; padding: 1px 7px; white-space: nowrap;
+  border-radius: 7px; border: 1px solid rgba(103, 232, 249, 0.45); background: rgba(30, 58, 138, 0.88);
+  color: #e0f2fe; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.fl-tag b { font-weight: 800; letter-spacing: 0.03em; color: #a5f3fc; }
+.fl-tag.named { background: #ffffff; border-color: #ffffff; color: var(--ink); }
+.fl-tag.named b { color: var(--accent); }
+.fl-tag select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; font-size: 16px; cursor: pointer; }
+.fl-tag:focus-within { outline: 2px solid #fde047; outline-offset: 2px; }
+
+/* The picked pallet's EFD numbers. */
+.fl-plist { margin-top: 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--rule); background: var(--inset); }
+.fl-plist-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.fl-plist-head h3 { margin: 0; font-size: 15px; }
+.fl-plist-head span { font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fl-plist-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; margin-top: 8px; }
+.fl-plist-chips .pk-chip { min-height: 0; font-variant-numeric: tabular-nums; }
+
+.fl-lower { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; margin-top: 12px; }
+.fl-info { flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px; }
+.fl-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.fl-key { display: inline-flex; align-items: center; gap: 6px; }
+.fl-key i { width: 14px; height: 14px; border-radius: 4px; border: 1px solid; }
+.fl-key b { color: var(--ink); }
+.fl-key.c-global > i { background: #22c55e; border-color: #16a34a; }
+.fl-key.c-verizon > i { background: #ef4444; border-color: #dc2626; }
+.fl-key.c-other > i { background: #94a3b8; border-color: #64748b; }
+.fl-key.c-pack > i { background: #1e3a8a; border-color: #67e8f9; }
+.fl-key.c-empty > i { background: transparent; border: 1px dashed var(--muted); }
+.fl-key.c-aisle > i { width: 18px; height: 0; border: 0; border-top: 2px dashed #eab308; border-radius: 0; }
+
+.fl-wait { flex: 1 1 260px; min-height: 76px; padding: 8px 10px; border-radius: 12px; border: 1px dashed var(--rule-strong); background: var(--inset); }
+.fl-wait.over { border: 2px solid var(--accent); background: var(--accent-soft); }
+.fl-wait-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fl-wait-head h3 { margin: 0; font-size: 14px; }
+.fl-wait-head span { font-weight: 800; color: var(--muted); }
+.fl-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; max-height: 132px; overflow: auto; }
+.fl-chip {
+  display: inline-flex; align-items: baseline; gap: 5px; min-height: 34px; margin: 0; padding: 4px 10px;
+  border-radius: 9px; border: 1px solid; font-size: 13px; font-weight: 800; touch-action: none; cursor: grab;
+  font-variant-numeric: tabular-nums;
+}
+.fl-chip small { font-size: 11px; font-weight: 700; opacity: 0.8; }
+.fl-chip.c-global { background: var(--ok-soft); border-color: #86efac; color: #14532d; }
+.fl-chip.c-verizon { background: var(--red-soft); border-color: #fca5a5; color: #7f1d1d; }
+.fl-chip.c-other { background: var(--btn); border-color: var(--rule-strong); color: var(--ink); }
+.fl-chip.fl-lift { opacity: 0.35; }
+.fl-actions { display: flex; flex-direction: column; gap: 6px; justify-content: flex-start; }
+.fl-actions button { margin: 0; white-space: nowrap; }
+
+.fl-ghost {
+  position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none;
+  padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 800; color: #ffffff;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.28);
+}
+.fl-ghost.c-global { background: #16a34a; }
+.fl-ghost.c-verizon { background: #dc2626; }
+.fl-ghost.c-other { background: #475569; }
+
+.fl-layout { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.fl-layout-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.fl-layout-head h3 { margin: 0; }
+.fl-most { font-size: 14px; font-weight: 700; color: var(--accent); }
+.fl-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px 12px; margin-top: 10px; }
+.fl-fields label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.fl-fields input { width: 100%; margin: 0; }
+.fl-layout-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.fl-layout-actions button { margin: 0; }
+
+@media (max-width: 860px) {
+  .fl-tools { top: 16px; right: 20px; }
+  .fl-actions { flex-direction: row; flex-wrap: wrap; }
+}

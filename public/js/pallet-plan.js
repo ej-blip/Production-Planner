@@ -11,7 +11,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { db, friendlyError } from "./session.js";
 import {
-  PRODUCT_LABEL, readSheetFile, readPalletSplit, splitChecks, palletInfo, splitStatus,
+  PRODUCT_LABEL, COMMS_LABEL, palletComms, readSheetFile, readPalletSplit, splitChecks, palletInfo, splitStatus,
   leftoverPallets, splitName, pallet3dHtml, palletHeightMm, heightText, layerCount, perLayer,
   repeatedEfds, dayKey, dayLabel
 } from "./pallets.js";
@@ -78,13 +78,16 @@ function splitHtml(split, { draft = false } = {}) {
     const count = pallet.efds.length;
     const layers = layerCount(pallet.product, count);
     const per = pallet.product === "tap" && count < perLayer("tap") ? `${count} of ${perLayer("tap")}` : perLayer(pallet.product);
+    const comms = palletComms(split, pallet);
     const right = draft
-      ? `<div class="ps-seg" role="group" aria-label="${escapeHtml(pallet.id)} product">${["gen4", "tap"].map(product =>
-        `<button type="button" aria-pressed="${pallet.product === product}" data-ps-product="${product}" data-ps-index="${index}">${PRODUCT_LABEL[product]}</button>`).join("")}</div>`
+      ? `<div class="ps-segs"><div class="ps-seg" role="group" aria-label="${escapeHtml(pallet.id)} product">${["gen4", "tap"].map(product =>
+        `<button type="button" aria-pressed="${pallet.product === product}" data-ps-product="${product}" data-ps-index="${index}">${PRODUCT_LABEL[product]}</button>`).join("")}</div>
+        <div class="ps-seg" role="group" aria-label="${escapeHtml(pallet.id)} comms">${["global", "verizon"].map(key =>
+        `<button type="button" aria-pressed="${comms === key}" data-ps-comms="${key}" data-ps-index="${index}">${COMMS_LABEL[key]}</button>`).join("")}</div></div>`
       : tagFor(info);
     return `<article class="ps-pallet">
-      <div class="ps-pallet-head"><div><b>${escapeHtml(pallet.id)}</b><span>${PRODUCT_LABEL[pallet.product]} · ${count}</span></div>${right}</div>
-      <div class="ps-thumb">${pallet3dHtml({ id: pallet.id, product: pallet.product, efds: pallet.efds, packed: pallet.efds.filter(e => packed[e]), width: 340, height: 250, chrome: false, fit: "stacked" })}</div>
+      <div class="ps-pallet-head"><div><b>${escapeHtml(pallet.id)}</b><span>${[PRODUCT_LABEL[pallet.product], COMMS_LABEL[comms]].filter(Boolean).join(" · ")} · ${count}</span></div>${right}</div>
+      <div class="ps-thumb">${pallet3dHtml({ id: pallet.id, product: pallet.product, comms, efds: pallet.efds, packed: pallet.efds.filter(e => packed[e]), width: 340, height: 250, chrome: false, fit: "stacked" })}</div>
       <div class="ps-facts"><span><b>${layers}</b> ${layers === 1 ? "layer" : "layers"}</span><span><b>${per}</b> per layer</span><span><b>${heightText(palletHeightMm(pallet.product, count))}</b> high</span><span><b>${escapeHtml(pallet.efds[0])}–${escapeHtml(pallet.efds[count - 1])}</b></span></div>
     </article>`;
   }).join("");
@@ -209,7 +212,10 @@ async function saveDraft() {
       tapQty: draft.tapQty ?? null, tapNote: draft.tapNote || "",
       maxPallets: draft.maxPallets ?? null,
       accessories: draft.accessories || [],
-      pallets: draft.pallets.map(p => ({ id: p.id, product: p.product, efds: p.efds })),
+      pallets: draft.pallets.map(p => {
+        const comms = palletComms(draft, p);
+        return { id: p.id, product: p.product, efds: p.efds, ...(comms ? { comms } : {}) };
+      }),
       packed: {}, palletsDone: {}, accDone: {},
       createdDay: dayKey(),
       createdAt: serverTimestamp(), createdBy: ACTOR,
@@ -256,6 +262,10 @@ function start() {
     if (button.dataset.psSave !== undefined) return saveDraft();
     if (button.dataset.psProduct) {
       state.draft.pallets[Number(button.dataset.psIndex)].product = button.dataset.psProduct;
+      renderDraft();
+    }
+    if (button.dataset.psComms) {
+      state.draft.pallets[Number(button.dataset.psIndex)].comms = button.dataset.psComms;
       renderDraft();
     }
   });

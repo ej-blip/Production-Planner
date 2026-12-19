@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/blueprint.css" />
   <link rel="stylesheet" href="css/floor.css" />
   <link rel="stylesheet" href="css/pallets.css" />
+  <link rel="stylesheet" href="css/floor3d.css" />
   <style>
 
     main { max-width: 1400px; margin: 0 auto; padding: 18px 20px 40px; }
@@ -436,6 +437,8 @@
 
     <!-- Packing bench: the open packaging splits, pallet by pallet. -->
     <section class="bench-card pallet-card hidden" id="palletCard" aria-label="Pallets"></section>
+    <!-- Hardware Check bench: the 3D floor of benches and the units on them. -->
+    <section class="bench-card floor-card hidden" id="floorCard" aria-label="Floor"></section>
 
     <div id="planArea" class="hidden">
       <div class="bench-top">
@@ -526,6 +529,7 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import { db, ensureAccess, lockScreen, friendlyError } from "./js/session.js";
     import { startPalletCard } from "./js/pallet-bench.js";
+    import { startFloorCard } from "./js/floor-bench.js";
     import {
       floorBatches, onRoute, batchTitle, progressOf, expectedUnits, statusText, statusNoteHtml, pinnedNoteHtml,
       watchFloor, setBatchStatus, askUnitsDone, askNote, addNote, editNote, removeNote, showPhoto,
@@ -2138,6 +2142,7 @@
       });
       watchLists(() => render());
       if (benchKey === "packing") startPalletCard($("palletCard"), { actor: bench.label });
+      if (benchKey === "hardware") startFloorCard($("floorCard"), { actor: bench.label, title: bench.label });
 
       try {
         await loadReference();

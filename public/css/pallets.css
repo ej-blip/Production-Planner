@@ -36,6 +36,10 @@
 .p3d-key::before { content: ""; width: 12px; height: 12px; border-radius: 3px; border: 1px solid; }
 .p3d-key.packed { color: #dcfce7; }
 .p3d-key.packed::before { background: #22c55e; border-color: #bbf7d0; }
+.p3d-key.packed.c-verizon { color: #fee2e2; }
+.p3d-key.packed.c-verizon::before { background: #ef4444; border-color: #fecaca; }
+.p3d-key.packed.c-other { color: #e2e8f0; }
+.p3d-key.packed.c-other::before { background: #94a3b8; border-color: #e2e8f0; }
 .p3d-key.next { color: #fef9c3; }
 .p3d-key.next::before { background: rgba(250, 204, 21, 0.5); border-color: #fde047; }
 .p3d-key.todo { color: #a5f3fc; }
@@ -107,6 +111,7 @@
 .ps-thumb .p3d { border-radius: 0; }
 .ps-facts { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; color: var(--muted); }
 .ps-facts b { color: var(--ink); }
+.ps-segs { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
 .ps-seg { display: inline-flex; gap: 3px; padding: 3px; border-radius: 10px; background: var(--btn); }
 .ps-seg button { min-height: 30px; margin: 0; padding: 3px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 13px; }
 .ps-seg button[aria-pressed="true"] { background: var(--raised); color: var(--ink); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12); }
@@ -151,6 +156,8 @@
 .pk-cells { display: flex; gap: 4px; }
 .pk-cells span { flex: 1; height: 10px; border-radius: 3px; background: var(--rule); }
 .pk-cells span.on { background: #22c55e; }
+.pk-cells span.on.c-verizon { background: #ef4444; }
+.pk-cells span.on.c-other { background: #94a3b8; }
 .pk-cells span.next { background: #facc15; }
 .pk-next {
   display: flex; align-items: center; gap: 14px; width: 100%; min-height: 56px; margin: 0; padding: 0 16px 0 12px;
@@ -180,6 +187,8 @@
 .pk-chip svg { width: 16px; height: 16px; }
 .pk-chip small { font-size: 11px; font-weight: 800; }
 .pk-chip.packed { background: var(--ok-soft); border-color: #86efac; color: #14532d; }
+.pk-chip.packed.c-verizon { background: var(--red-soft); border-color: #fca5a5; color: #7f1d1d; }
+.pk-chip.packed.c-other { background: var(--btn); border-color: var(--rule-strong); color: var(--ink); }
 .pk-chip.next { background: var(--note); border-color: #facc15; color: var(--note-ink); }
 .pk-space { display: grid; place-items: center; height: 31px; border-radius: 9px; border: 1px dashed var(--rule-strong); color: var(--faint); font-size: 12px; font-weight: 700; }
 .pk-layer-name { margin-top: 4px; font-size: 13px; font-weight: 800; color: var(--muted); }

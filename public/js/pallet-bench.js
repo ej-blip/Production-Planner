@@ -12,7 +12,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { db, friendlyError } from "./session.js";
 import {
-  PRODUCT_LABEL, pallet3dHtml, palletInfo, splitStatus, splitName, spotOf, spotText,
+  PRODUCT_LABEL, COMMS_LABEL, palletComms, pallet3dHtml, palletInfo, splitStatus, splitName, spotOf, spotText,
   layerCount, dayKey, dayLabel, stampNow
 } from "./pallets.js";
 
@@ -68,9 +68,10 @@ export function startPalletCard(card, { actor = "Packing" } = {}) {
 
   function layoutHtml(split, pallet, info) {
     const packed = split.packed || {};
+    const tint = `c-${palletComms(split, pallet) || "other"}`;
     const chip = efd => {
       const state = packed[efd] ? "packed" : efd === info.next ? "next" : "todo";
-      return `<button type="button" class="pk-chip ${state === "todo" ? "" : state}" data-pk-chip="${escapeHtml(efd)}" aria-pressed="${state === "packed"}">
+      return `<button type="button" class="pk-chip ${state === "todo" ? "" : state} ${state === "packed" ? tint : ""}" data-pk-chip="${escapeHtml(efd)}" aria-pressed="${state === "packed"}">
         <span>${escapeHtml(efd)}</span>${state === "packed" ? TICK : state === "next" ? "<small>Next</small>" : ""}</button>`;
     };
     if (pallet.product === "gen4") {
@@ -109,7 +110,8 @@ export function startPalletCard(card, { actor = "Packing" } = {}) {
     const { split, pallet } = pick(list, today);
     const info = palletInfo(split, pallet, today);
     const packed = split.packed || {};
-    const product = PRODUCT_LABEL[pallet.product];
+    const comms = palletComms(split, pallet);
+    const product = [PRODUCT_LABEL[pallet.product], COMMS_LABEL[comms]].filter(Boolean).join(" · ");
 
     const splitPicker = list.length > 1
       ? `<div class="pk-segs" role="tablist" aria-label="Splits">${list.map(s => `<button type="button" role="tab" aria-selected="${s.id === split.id}" data-pk-split="${escapeHtml(s.id)}"><b>${escapeHtml(splitName(s))}</b></button>`).join("")}</div>`
@@ -124,7 +126,7 @@ export function startPalletCard(card, { actor = "Packing" } = {}) {
 
     const size = viewSize();
     const picture = pallet3dHtml({
-      id: pallet.id, product: pallet.product, efds: pallet.efds, packed: pallet.efds.filter(e => packed[e]),
+      id: pallet.id, product: pallet.product, comms, efds: pallet.efds, packed: pallet.efds.filter(e => packed[e]),
       focus: ui.focus, view: ui.view, turn: ui.turn, width: size.w, height: size.h
     });
 
@@ -170,7 +172,7 @@ export function startPalletCard(card, { actor = "Packing" } = {}) {
                 <div><b>${info.packed}<small>/${info.total}</small></b><span>Packed</span></div>
               </div>
             </div>
-            <div class="pk-cells" aria-hidden="true">${pallet.efds.map(e => `<span class="${packed[e] ? "on" : e === info.next ? "next" : ""}"></span>`).join("")}</div>
+            <div class="pk-cells" aria-hidden="true">${pallet.efds.map(e => `<span class="${packed[e] ? `on c-${comms || "other"}` : e === info.next ? "next" : ""}"></span>`).join("")}</div>
             ${nextRow}
             <div class="pk-then">
               <span>${then.length && !info.doneDay ? `Then <b>${then.map(escapeHtml).join(" · ")}</b>` : ""}</span>

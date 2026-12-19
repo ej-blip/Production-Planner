@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   readSheetFile, readPalletSplit, splitChecks, palletInfo, splitStatus,
-  leftoverPallets, pallet3dHtml, spotText, palletHeightMm
+  leftoverPallets, pallet3dHtml, spotText, palletHeightMm, palletComms
 } from "../public/js/pallets.js";
 
 // ---------- A tiny .xlsx writer (zip of XML parts) ----------------------
@@ -109,7 +109,7 @@ describe("reading the pallet split document", () => {
       assert.equal(split.maxPallets, 3);
       assert.equal(split.po, "NA");
       assert.equal(split.co, "NA");
-      assert.deepEqual(split.pallets.map(p => [p.id, p.product, p.efds.length]), [["P1", "gen4", 12], ["P2", "gen4", 8], ["P3", "tap", 8]]);
+      assert.deepEqual(split.pallets.map(p => [p.id, p.product, p.efds.length, p.comms]), [["P1", "gen4", 12, "global"], ["P2", "gen4", 8, "global"], ["P3", "tap", 8, "global"]]);
       assert.deepEqual(split.pallets[0].efds, range(90001, 12));
       assert.deepEqual(split.pallets[2].efds, range(70001, 8));
       assert.deepEqual(split.accessories, [
@@ -214,5 +214,21 @@ describe("3D pallet", () => {
     for (const efd of range(70001, 8)) assert.ok(html.includes(`>${efd}<`), efd);
     assert.ok(html.includes("Packed 1"));
     assert.ok(html.includes("Next 70002"));
+  });
+});
+
+describe("Global and Verizon colours", () => {
+  it("a pallet's own setting wins, else the sheet's note", () => {
+    const split = { gen4Note: "Fusion Verizon", tapNote: "" };
+    assert.equal(palletComms(split, { product: "gen4" }), "verizon");
+    assert.equal(palletComms(split, { product: "gen4", comms: "global" }), "global");
+    assert.equal(palletComms(split, { product: "tap" }), null);
+  });
+
+  it("packed boxes are green for Global, red for Verizon, grey when not known", () => {
+    const draw = comms => pallet3dHtml({ id: "P1", product: "gen4", comms, efds: range(90001, 4), packed: ["90001"], width: 340, height: 250 });
+    assert.ok(draw("global").includes("#22c55e"));
+    assert.ok(draw("verizon").includes("#ef4444") && !draw("verizon").includes("#22c55e"));
+    assert.ok(draw(null).includes("#94a3b8") && draw(null).includes("c-other"));
   });
 });

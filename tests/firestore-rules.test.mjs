@@ -1168,3 +1168,52 @@ describe("Packaging splits", () => {
     await assertSucceeds(deleteDoc(doc(management(), "packSplits", "split-1")));
   });
 });
+
+// ---------------------------------------------------------------------
+// What the Hardware Check floor card (js/floor-bench.js) saves.
+const floorPlan = (fields = {}) => ({
+  area: "hardware",
+  rows: 3, perRow: 4, benchLength: 2100, benchDepth: 800, benchGap: 300, aisle: 1200, perBench: 3, minGap: 100,
+  sizes: { gen4: { l: 560, w: 420, h: 200 }, tap: { l: 320, w: 320, h: 260 }, other: { l: 450, w: 400, h: 200 } },
+  people: {},
+  peopleDay: "2099-01-05",
+  spots: {},
+  createdAt: serverTimestamp(),
+  updatedAt: serverTimestamp(),
+  updatedBy: "Hardware Check",
+  ...fields
+});
+
+describe("Floor plans", () => {
+  it("a bench screen starts the floor plan and moves units", async () => {
+    const ref = doc(bench(), "floorPlans", "hardware");
+    await assertSucceeds(setDoc(ref, floorPlan()));
+    await assertSucceeds(updateDoc(ref, { spots: { "job-1:1": "b4s2", "job-1:2": "wait" }, updatedAt: serverTimestamp(), updatedBy: "Hardware Check" }));
+    await assertSucceeds(updateDoc(ref, { people: { 1: "ethan" }, peopleDay: "2099-01-05", updatedAt: serverTimestamp(), updatedBy: "Hardware Check" }));
+  });
+
+  it("management can change the layout sizes too", async () => {
+    await assertSucceeds(setDoc(doc(management(), "floorPlans", "hardware"), floorPlan({ perBench: 4, updatedBy: "Management" })));
+  });
+
+  it("a floor plan must be well formed and match its name", async () => {
+    await assertFails(setDoc(doc(bench(), "floorPlans", "hardware"), floorPlan({ area: "packing" })));
+    await assertFails(setDoc(doc(bench(), "floorPlans", "hardware"), floorPlan({ perBench: 40 })));
+    await assertFails(setDoc(doc(bench(), "floorPlans", "hardware"), floorPlan({ rows: "three" })));
+    await assertFails(setDoc(doc(bench(), "floorPlans", "hardware"), floorPlan({ notes: "extra" })));
+    await assertFails(setDoc(doc(bench(), "floorPlans", "Hardware Check"), floorPlan({ area: "Hardware Check" })));
+  });
+
+  it("only management deletes one; screens without a working PIN see nothing", async () => {
+    await env.withSecurityRulesDisabled(async context => {
+      await setDoc(doc(context.firestore(), "floorPlans", "hardware"), { ...floorPlan(), createdAt: Timestamp.now(), updatedAt: Timestamp.now() });
+    });
+    await assertSucceeds(getDoc(doc(bench(), "floorPlans", "hardware")));
+    for (const db of [stranger(), revoked(), spoofed(), nobody()]) {
+      await assertFails(getDoc(doc(db, "floorPlans", "hardware")));
+      await assertFails(setDoc(doc(db, "floorPlans", "hardware"), floorPlan()));
+    }
+    await assertFails(deleteDoc(doc(bench(), "floorPlans", "hardware")));
+    await assertSucceeds(deleteDoc(doc(management(), "floorPlans", "hardware")));
+  });
+});

@@ -17,14 +17,15 @@
 //   pallet3dHtml(options)       → the 3D pallet picture as HTML
 //   spotText / spotOf / palletHeightMm / layerCount / perLayer / dayKey / dayLabel
 
-export const PRODUCT_LABEL = { gen4: "Gen4", tap: "Tap" };
-export const MAX_HEIGHT_MM = 1500;
+import { commsFromText, PALLET_MM, PALLET_BOX, TAP_CELLS } from "./floor3d.js";
 
-// Pallet and box sizes in mm (to confirm, see TASKS.md).
-const PAL = 1165, DECK = 150, GAP = 12, EXP = 110;
-const BOX = { gen4: { perLayer: 2, h: 225 }, tap: { perLayer: 9, h: 330 } };
-// Tap boxes fill the outside of the 3 × 3 first; the middle goes last.
-const TAP_CELLS = [[0, 0], [1, 0], [2, 0], [0, 1], [2, 1], [0, 2], [1, 2], [2, 2], [1, 1]];
+export const PRODUCT_LABEL = { gen4: "Gen4", tap: "Tap" };
+export const COMMS_LABEL = { global: "Global", verizon: "Verizon" };
+export const MAX_HEIGHT_MM = PALLET_MM.maxHeight;
+
+// Pallet and box sizes in mm live in floor3d.js (to confirm, see TASKS.md).
+const PAL = PALLET_MM.size, DECK = PALLET_MM.deck, GAP = PALLET_MM.gap, EXP = 110;
+const BOX = PALLET_BOX;
 
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, ch => (
   { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]
@@ -274,7 +275,10 @@ export function readPalletSplit(rows) {
     po: labelled(/^p\.?o\.?\b\s*[:#]?\s*(.*)$/i).slice(0, 80),
     co: labelled(/^c\.?o\.?\b\s*[:#]?\s*(.*)$/i).slice(0, 80),
     accessories: accCell ? readAccessories(accCell.v.replace(/^acc(?:essories)?\s*[:\-]\s*/i, "")) : [],
-    pallets: pallets.map((p, i) => ({ ...p, product: products[i] })),
+    pallets: pallets.map((p, i) => {
+      const comms = commsFromText(products[i] === "tap" ? tap.note : gen4.note);
+      return { ...p, product: products[i], ...(comms ? { comms } : {}) };
+    }),
     problems
   };
 }
@@ -340,6 +344,13 @@ export function palletInfo(split, pallet, today = dayKey()) {
   };
 }
 
+// Global or Verizon: set per pallet, else read from the sheet's totals note
+// ("20 Fusion Global"). null when neither is known.
+export function palletComms(split, pallet) {
+  if (pallet.comms === "global" || pallet.comms === "verizon") return pallet.comms;
+  return commsFromText(pallet.product === "tap" ? split.tapNote : split.gen4Note);
+}
+
 export function splitStatus(split) {
   const pallets = split.pallets || [];
   if (pallets.length && pallets.every(p => split.palletsDone?.[p.id])) return "done";
@@ -360,15 +371,20 @@ export function splitName(split) {
 // ---------------------------------------------------------------------
 // 3D pallet picture (CSS 3D; styles in css/pallets.css)
 // ---------------------------------------------------------------------
+// Packed boxes: green for Global, red for Verizon, grey when not known.
+const PACKED = {
+  global: { top: "#4ade80", lit: "#22c55e", shade: "#16a34a", bc: "rgba(220, 252, 231, 0.8)", ink: "#052e16" },
+  verizon: { top: "#f87171", lit: "#ef4444", shade: "#dc2626", bc: "rgba(254, 226, 226, 0.8)", ink: "#450a0a" },
+  other: { top: "#cbd5e1", lit: "#94a3b8", shade: "#64748b", bc: "rgba(241, 245, 249, 0.8)", ink: "#0f172a" }
+};
 const PAINT = {
-  packed: { top: "#4ade80", lit: "#22c55e", shade: "#16a34a", bc: "rgba(220, 252, 231, 0.8)", ink: "#052e16" },
   next: { top: "rgba(250, 204, 21, 0.5)", lit: "rgba(250, 204, 21, 0.42)", shade: "rgba(250, 204, 21, 0.34)", bc: "#fde047", ink: "#ffffff" },
   focus: { top: "rgba(255, 255, 255, 0.34)", lit: "rgba(255, 255, 255, 0.26)", shade: "rgba(255, 255, 255, 0.18)", bc: "#ffffff", ink: "#ffffff" },
   todo: { top: "rgba(103, 232, 249, 0.07)", lit: "rgba(103, 232, 249, 0.05)", shade: "rgba(103, 232, 249, 0.03)", bc: "rgba(103, 232, 249, 0.6)", ink: "#a5f3fc" }
 };
 const SIDES = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
-// options: { id, product, efds, packed (Set or array), focus, view: "stacked"|"layers",
+// options: { id, product, comms, efds, packed (Set or array), focus, view: "stacked"|"layers",
 //            turn 0–3, width, height, chrome, fit: "stacked"|"both" }
 export function pallet3dHtml(options) {
   const product = options.product === "tap" ? "tap" : "gen4";
@@ -381,6 +397,7 @@ export function pallet3dHtml(options) {
   const fitStacked = options.fit === "stacked";
   const focus = options.focus || null;
   const next = efds.find(e => !packedSet.has(e)) || null;
+  const comms = options.comms === "global" || options.comms === "verizon" ? options.comms : "other";
 
   const boxes = efds.map((efd, i) => {
     if (product === "gen4") {
@@ -428,7 +445,7 @@ export function pallet3dHtml(options) {
   const order = boxes.slice().sort((a, b) => a.layer - b.layer || (a.x + a.y) - (b.x + b.y));
   const boxHtml = order.map(b => {
     const st = focus === b.efd ? "focus" : packedSet.has(b.efd) ? "packed" : b.efd === next ? "next" : "todo";
-    const c = PAINT[st], w = px(b.w), d = px(b.d), h = px(b.h);
+    const c = st === "packed" ? PACKED[comms] : PAINT[st], w = px(b.w), d = px(b.d), h = px(b.h);
     const solid = st === "packed";
     const faces = [];
     if (!solid) faces.push({ w, h: d, tf: "translateZ(0px)", bg: c.shade, bc: c.bc, ink: c.ink, text: "" });
@@ -470,9 +487,9 @@ export function pallet3dHtml(options) {
   const label = `Pallet ${options.id || ""}, ${PRODUCT_LABEL[product]}, ${total} units, ${packedCount} packed`;
   const overlay = chrome ? `
     <span class="p3d-corner tl"></span><span class="p3d-corner tr"></span><span class="p3d-corner bl"></span><span class="p3d-corner br"></span>
-    <div class="p3d-title"><b>${escapeHtml(options.id || "")}</b><span>${PRODUCT_LABEL[product]} · ${total}</span></div>
+    <div class="p3d-title"><b>${escapeHtml(options.id || "")}</b><span>${[PRODUCT_LABEL[product], COMMS_LABEL[comms]].filter(Boolean).join(" · ")} · ${total}</span></div>
     <div class="p3d-legend">
-      <span class="p3d-key packed">Packed ${packedCount}</span>
+      <span class="p3d-key packed c-${comms}">Packed ${packedCount}</span>
       <span class="p3d-key next">Next ${escapeHtml(next || "–")}</span>
       <span class="p3d-key todo">To pack ${total - packedCount - (next ? 1 : 0)}</span>
     </div>
